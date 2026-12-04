@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "en",
   "fallbackLocale": "en",
-  "toolCount": 145,
+  "toolCount": 147,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "Search tools or capabilities",
@@ -39,7 +39,7 @@
     {
       "name": "Location and Navigation",
       "displayName": "Location and Navigation",
-      "toolCount": 7
+      "toolCount": 9
     },
     {
       "name": "Mail",
@@ -273,7 +273,7 @@
       "risk": "SENSITIVE_READ",
       "approval": "Require approval",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Return a compact recent app activity snapshot from Android UsageStats. Requires usage access. If no recent activity is available, return status=skipped so other health checks can continue. It is not a live background-process monitor."
+      "description": "Read recent app use and aggregate foreground time from Android UsageStats. Requires usage access. If there are no recent records, return status=skipped. Use other available checks when access is missing. This data cannot show background app activity, rank battery use, or identify what caused the device to heat up."
     },
     {
       "name": "device_app_permission_audit",
@@ -676,12 +676,28 @@
       "description": "Save one complete new travel plan requested by the user using the declared fields and structured lists. Supply the exact new plan id from the host context when provided, otherwise a stable explicit id. The host owns revision, timestamps and plugin ownership. Before creating a travel plan, collect the destination or ordered city route, the start and end dates for each city, the departure point, and a valid departure time in HH:mm. For these required trip facts, use only information supplied by the user or explicitly accepted by the user. Ask for missing required information and do not create or claim to save a plan until it is complete. Do not invent missing fields from another saved trip, current location, or a default departure time. Before creating, also ask once about optional visit preferences, travel pace, number of travelers, total trip budget and currency, and other requirements such as accessibility or dietary needs. Use any details already provided; do not ask the same answered question again. Tell the user these details are optional and may be skipped, and proceed after their answer or explicit request to skip. Leave skipped information unknown rather than inventing it. After completing required and optional information collection under the rules above, fulfill the planning request in the same turn: generate and save a complete daily itinerary, preparation checklist and categorized packing checklist. Do not ask whether to arrange activities or wait for the user to supply the activities or checklists. Every selected day needs a nonempty stops list with practical proposed start times and durations. Preparation must be nonempty and every packing category must contain actual items. Generating these planning suggestions is part of the request, not inventing the user's trip facts. Distinguish proposed times and suggestions from verified transport schedules, bookings and live information; record uncertainties in preparation or activity notes without presenting them as confirmed facts. Do not save an empty itinerary or empty checklists as a completed plan. Preserve the user's supplied information and all requested activities. Never save a shortened or placeholder trip to probe parameter formats. Retrying the same exact content with the same id returns the existing plan; different content for an existing id is rejected. This does not create calendar events, todos, bookings, shared membership or photos. When cityLegs is nonempty, it lists all destinations in order, including the primary destination first. Keep visits in their assigned city and dates. Allow travel time on selected dates; a shared end/start date is a single handoff day. List itinerary dates once each in ascending order. For a route with cityLegs, include every date covered by at least one city's inclusive startDate and endDate and omit all dates between city legs. Without cityLegs, include each date in the inclusive trip range. Use the supplied optional fields to change the proposed route and choices. Use places as visit preferences, pace to adjust daily load and transfer/rest buffers, and departure and departureTime to anchor the first transfer at the start of the trip; allow earlier preparation when explicitly needed. When travelers is provided, plan seats, room occupancy and reservations for the whole party, and distinguish shared costs or equipment from per-person costs or supplies. Treat budget as the total for the entire party and trip, not per traveler or per day. Account for transport, lodging, meals, admissions and already committed costs when known; propose lower-cost options for flexible activities before dropping requested visits. Use the supplied currency and budget scope; never invent them, live quotes or a claim that unverified costs fit. Use spending allowances when useful and mark uncertain costs to confirm. If the supplied constraints conflict, explain the trade-off and suggest feasible alternatives without silently changing the party size, budget, trip dates or fixed commitments. Treat other as the user's additional preferences and restrictions. Leave missing preferences unknown. Use one timeline for the whole trip: every activity date and start time is in the plan's zoneId, and minutes is elapsed duration. Use a 24-hour HH:mm start from 00:00 through 23:59, and integer minutes from 1 through 1440 per activity. If an activity starts at midnight, use 00:00 on the applicable selected date. Convert departure and arrival times to that zone before assigning dates and ordering activities, including flights that cross midnight or the date line. When a transport stop uses a different local clock, include its local date, time and zone in the note for clarity. Schedule check-in before departure and arrival activities after the transport duration ends. Leave realistic transfer and rest time. For each next stop, check that its start is at or after the previous stop's start plus its minutes, including across dates. If fixed commitments cannot all fit, explain the conflict in a note or preparation item without scheduling them on top of one another. Set each stop's kind to ATTRACTION when it identifies a sightseeing destination, scenic area or sightseeing route and does not state a non-visit purpose. Sightseeing includes walking, viewing scenery, photography, a break within the scenic setting, and sightseeing cruises. An identifiable sightseeing destination remains eligible with empty notes or without an explicit visit verb. Use OTHER for ordinary services, personal appointments, transfers, ordinary meals, lodging/check-in, or rest unrelated to sightseeing. An explicit non-sightseeing purpose takes precedence even at a famous place; a service appointment or transfer meeting point is not a visit. Use UNKNOWN when the destination's identity or the activity's meaning is genuinely unclear. Classify the activity's meaning, never infer its kind from name keywords. This is research eligibility, not verified attraction facts."
     },
     {
+      "name": "travel_plan_exists",
+      "category": "Location and Navigation",
+      "risk": "SENSITIVE_READ",
+      "approval": "Require approval",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Check whether the user has any available saved travel plans. Takes no plan id and returns only a boolean field named exists. Reads on-device travel data without changing it."
+    },
+    {
+      "name": "travel_plan_list",
+      "category": "Location and Navigation",
+      "risk": "SENSITIVE_READ",
+      "approval": "Require approval",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "List available saved travel plans. Returns only plan IDs for selecting a plan, destinations, and date ranges. Do not display IDs in the user-facing reply. Reads on-device travel data without changing it."
+    },
+    {
       "name": "travel_plan_read",
       "category": "Location and Navigation",
       "risk": "SENSITIVE_READ",
       "approval": "Require approval",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Read a private saved travel plan and its current revision before modifying or extending it. Does not change anything."
+      "description": "Read one private saved travel plan and its current revision without changing it. Use the exact ID from the list result, the user, or trusted travel plan context. Use exists to check whether any plans are saved. A failed ID lookup applies only to that ID."
     },
     {
       "name": "travel_plan_update",

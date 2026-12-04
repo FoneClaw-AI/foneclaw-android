@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "in",
   "fallbackLocale": "en",
-  "toolCount": 145,
+  "toolCount": 147,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "Cari alat atau kemampuan",
@@ -39,7 +39,7 @@
     {
       "name": "Location and Navigation",
       "displayName": "Lokasi dan navigasi",
-      "toolCount": 7
+      "toolCount": 9
     },
     {
       "name": "Mail",
@@ -273,7 +273,7 @@
       "risk": "SENSITIVE_READ",
       "approval": "Perlu persetujuan",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Kembalikan cuplikan ringkas aktivitas aplikasi terkini dari Android UsageStats. Memerlukan akses penggunaan. Jika aktivitas terkini tidak tersedia, kembalikan status=skipped agar pemeriksaan kondisi lain dapat berlanjut. Ini bukan pemantau proses latar belakang waktu nyata."
+      "description": "Membaca riwayat penggunaan aplikasi terbaru dan total durasi penggunaan di latar depan dari Android UsageStats. Memerlukan izin akses data penggunaan. Jika tidak ada catatan terbaru, hasilnya adalah status=skipped. Jika tidak memiliki akses, gunakan pemeriksaan lain yang tersedia. Data ini tidak dapat menunjukkan aktivitas aplikasi di latar belakang, mengurutkan aplikasi berdasarkan konsumsi baterai, atau menentukan penyebab perangkat menjadi panas."
     },
     {
       "name": "device_app_permission_audit",
@@ -676,12 +676,28 @@
       "description": "Simpan satu rencana perjalanan baru lengkap yang diminta pengguna memakai kolom yang dideklarasikan dan daftar terstruktur. Gunakan id rencana baru persis dari konteks host jika ada; jika tidak, id eksplisit dan stabil. Host mengelola revision, stempel waktu, dan kepemilikan plugin; host menginisialisasi revision 0 dan templateId dalam JSON model tidak dapat mengubah kepemilikan. Sebelum membuat, kumpulkan tujuan atau urutan rute kota, tanggal mulai dan akhir tiap kota, titik keberangkatan, dan waktu valid dalam HH:mm. Untuk fakta wajib ini gunakan hanya informasi yang diberikan atau diterima eksplisit oleh pengguna. Tanyakan informasi wajib yang belum ada dan jangan membuat atau mengklaim menyimpan sebelum lengkap. Jangan mengarang dari perjalanan tersimpan lain, lokasi saat ini, atau waktu bawaan. Tanyakan juga sekali preferensi kunjungan, tempo, jumlah pelancong, total anggaran dan mata uang, serta kebutuhan seperti aksesibilitas atau diet; semuanya opsional. Pakai yang sudah diberikan tanpa mengulang pertanyaan terjawab. Jelaskan bahwa boleh dilewati; lanjut setelah jawaban atau permintaan eksplisit untuk melewati. Biarkan yang dilewati tidak diketahui, jangan mengarang. Setelah pengumpulan wajib dan opsional sesuai aturan ini, penuhi permintaan pada giliran yang sama: buat dan simpan jadwal harian lengkap, daftar persiapan, dan daftar barang bawaan berkategori. Jangan bertanya apakah perlu mengatur aktivitas atau menunggu pengguna memasok aktivitas/daftar. Setiap hari terpilih membutuhkan daftar stops tidak kosong dengan usulan waktu mulai dan durasi yang praktis. Persiapan tidak boleh kosong dan setiap kategori barang bawaan harus berisi barang nyata. Usulan perencanaan ini bagian permintaan, bukan mengarang fakta perjalanan pengguna. Bedakan usulan waktu dan saran dari jadwal transportasi, reservasi, dan informasi langsung yang terverifikasi; catat ketidakpastian dalam persiapan atau catatan aktivitas tanpa menyebutnya fakta pasti. Jangan simpan jadwal atau daftar kosong sebagai rencana selesai. Pertahankan informasi pengguna dan semua aktivitas yang diminta. Jangan ganti dengan contoh tetap atau simpan perjalanan singkat/pengisi untuk menguji format parameter. Percobaan ulang isi identik dengan id sama mengembalikan rencana yang ada; isi berbeda untuk id yang ada ditolak tanpa ditimpa. Tidak membuat acara kalender, tugas, reservasi, anggota bersama, atau foto. Jika cityLegs tidak kosong, daftarkan semua tujuan berurutan dengan tujuan utama pertama. Tempatkan kunjungan di kota dan tanggal yang ditetapkan. Sediakan waktu perjalanan pada tanggal terpilih; tanggal akhir/awal yang sama adalah satu hari peralihan. Daftarkan tiap tanggal sekali secara menaik. Dengan cityLegs, sertakan semua tanggal dalam rentang inklusif startDate–endDate setidaknya satu kota dan hilangkan semua tanggal di antara segmen kota. Tanpa cityLegs, sertakan tiap tanggal dalam rentang inklusif perjalanan. Terapkan kolom opsional yang diberikan pada rute dan pilihan usulan. places untuk preferensi kunjungan, pace menyesuaikan beban harian dan jeda perpindahan/istirahat, departure dan departureTime menjadi acuan perpindahan pertama di awal perjalanan; izinkan persiapan lebih awal jika jelas diperlukan. Jika travelers diberikan, rencanakan kursi, kapasitas kamar, dan reservasi untuk seluruh rombongan, bedakan biaya/peralatan bersama dari biaya/perlengkapan per orang. budget adalah total seluruh rombongan dan perjalanan, bukan per orang atau per hari. Perhitungkan transportasi, penginapan, makan, tiket masuk, serta biaya yang telah terikat jika diketahui; tawarkan opsi murah untuk aktivitas fleksibel sebelum menghapus kunjungan diminta. Gunakan mata uang dan cakupan anggaran yang diberikan; jangan mengarang keduanya, harga langsung, atau klaim biaya belum terverifikasi sesuai anggaran. Gunakan alokasi belanja bila berguna dan tandai biaya tidak pasti untuk dikonfirmasi. Jika batasan bertentangan, jelaskan kompromi dan usulkan alternatif layak tanpa diam-diam mengubah jumlah orang, anggaran, tanggal, atau komitmen tetap. other adalah preferensi dan batasan tambahan; preferensi yang hilang tetap tidak diketahui. Gunakan satu garis waktu seluruh perjalanan: semua tanggal dan mulai aktivitas dalam zoneId rencana, minutes adalah durasi berlalu. Mulai dalam HH:mm 24 jam dari 00:00 sampai 23:59; minutes bilangan bulat 1 hingga 1440 per aktivitas. Tengah malam gunakan 00:00 pada tanggal terpilih terkait. Konversi keberangkatan dan kedatangan ke zona itu sebelum menetapkan tanggal dan urutan, termasuk penerbangan melintasi tengah malam atau garis tanggal. Jika perhentian transportasi memakai jam lokal lain, cantumkan tanggal, waktu, dan zone lokal dalam catatan. Jadwalkan check-in sebelum berangkat dan aktivitas kedatangan setelah durasi transportasi berakhir; sisakan waktu transfer/istirahat realistis. Pastikan setiap mulai berikutnya tidak sebelum mulai sebelumnya ditambah minutes-nya, termasuk lintas tanggal. Jika komitmen tetap tidak muat semua, jelaskan konflik dalam catatan atau persiapan tanpa menjadwalkannya tumpang tindih. Tetapkan kind ke ATTRACTION bila mengidentifikasi tujuan wisata, kawasan pemandangan, atau rute wisata tanpa tujuan nonkunjungan yang dinyatakan. Wisata meliputi jalan kaki, menikmati pemandangan, fotografi, istirahat di lingkungan indah, dan pelayaran wisata. Tujuan wisata yang dapat dikenali tetap layak dengan catatan kosong atau tanpa kata kerja kunjungan eksplisit. Pakai OTHER untuk layanan biasa, janji pribadi, transfer, makan biasa, penginapan/check-in, atau istirahat tak terkait wisata. Tujuan eksplisit bukan wisata diprioritaskan bahkan di tempat terkenal; janji layanan atau titik temu transfer bukan kunjungan. Pakai UNKNOWN bila identitas tujuan atau makna aktivitas benar-benar tidak jelas. Klasifikasikan makna, jangan simpulkan kind dari kata kunci nama. Ini kelayakan riset, bukan fakta objek wisata terverifikasi."
     },
     {
+      "name": "travel_plan_exists",
+      "category": "Location and Navigation",
+      "risk": "SENSITIVE_READ",
+      "approval": "Perlu persetujuan",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Memeriksa apakah pengguna memiliki rencana perjalanan tersimpan yang dapat diakses. Tidak memerlukan id rencana dan hanya mengembalikan kolom boolean bernama exists. Membaca data perjalanan di perangkat tanpa mengubahnya."
+    },
+    {
+      "name": "travel_plan_list",
+      "category": "Location and Navigation",
+      "risk": "SENSITIVE_READ",
+      "approval": "Perlu persetujuan",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Menampilkan daftar rencana perjalanan tersimpan yang dapat diakses. Hanya mengembalikan ID untuk memilih rencana, destinasi, dan rentang tanggal. Tidak menampilkan ID dalam jawaban untuk pengguna. Membaca data perjalanan di perangkat tanpa mengubahnya."
+    },
+    {
       "name": "travel_plan_read",
       "category": "Location and Navigation",
       "risk": "SENSITIVE_READ",
       "approval": "Perlu persetujuan",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Baca rencana perjalanan privat tersimpan dan revision saat ini sebelum mengubah atau memperpanjangnya. Tidak mengubah apa pun."
+      "description": "Membaca satu rencana perjalanan privat yang tersimpan beserta revision terkini tanpa mengubahnya. Gunakan ID persis dari hasil list, pengguna, atau konteks rencana perjalanan tepercaya. Gunakan exists untuk memeriksa apakah ada rencana tersimpan. Kegagalan pencarian berdasarkan ID hanya berlaku untuk ID tersebut."
     },
     {
       "name": "travel_plan_update",

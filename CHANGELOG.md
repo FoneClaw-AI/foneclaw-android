@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.4.1
+
+- Find and favorite reusable prompts in the new What I Can Do tab
+- See when chats finish or need your approval in the notification center
+- Organize unscheduled to-dos with custom categories and ask the assistant to find saved travel plans
+- In the direct-install editions, with screen capture permission, use the floating assistant to summarize or translate what’s on screen, extract text, or draft a to-do
+
 All notable changes to the FoneClaw public repository will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).

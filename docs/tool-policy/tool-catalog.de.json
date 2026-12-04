@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "de",
   "fallbackLocale": "en",
-  "toolCount": 145,
+  "toolCount": 147,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "Tools oder Funktionen suchen",
@@ -39,7 +39,7 @@
     {
       "name": "Location and Navigation",
       "displayName": "Standort und Navigation",
-      "toolCount": 7
+      "toolCount": 9
     },
     {
       "name": "Mail",
@@ -273,7 +273,7 @@
       "risk": "SENSITIVE_READ",
       "approval": "Genehmigung erforderlich",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Gibt einen kompakten Snapshot jüngster App-Aktivitäten aus Android UsageStats zurück. Benötigt Nutzungszugriff. Falls keine jüngsten Aktivitäten verfügbar sind, wird status=skipped zurückgegeben, damit andere Zustandsprüfungen fortfahren können. Kein Echtzeitmonitor für Hintergrundprozesse."
+      "description": "Liest aus Android UsageStats die jüngste App-Nutzung und die aufsummierte Nutzungsdauer im Vordergrund. Benötigt Zugriff auf die Nutzungsdaten. Gibt status=skipped zurück, wenn keine aktuellen Einträge vorliegen. Fehlt der Zugriff, nutze andere verfügbare Prüfungen. Mit diesen Daten lässt sich weder die Hintergrundaktivität von Apps anzeigen noch eine Rangliste nach Akkuverbrauch erstellen oder die Ursache für die Erwärmung des Geräts ermitteln."
     },
     {
       "name": "device_app_permission_audit",
@@ -676,12 +676,28 @@
       "description": "Speichert einen vom Nutzer gewünschten vollständigen neuen Reiseplan mit deklarierten Feldern und strukturierten Listen. Exakte neue Plan-id aus dem Host-Kontext verwenden, falls vorhanden, sonst eine explizite stabile id. revision, Zeitstempel und Plugin-Zugehörigkeit verwaltet der Host; er initialisiert revision 0, und templateId im Modell-JSON kann die Zugehörigkeit nicht ändern. Vor Erstellung Ziel oder geordnete Städteroute, Anfangs-/Enddatum je Stadt, Abreiseort und gültige Abreisezeit in HH:mm erfassen. Für diese Pflicht-Reisefakten nur vom Nutzer gelieferte oder ausdrücklich akzeptierte Angaben nutzen. Fehlende Pflichtangaben erfragen und erst bei Vollständigkeit erstellen oder als gespeichert bezeichnen. Nichts aus anderen gespeicherten Reisen, aktuellem Standort oder Standard-Abreisezeit erfinden. Auch einmal nach optionalen Besuchsvorlieben, Reisetempo, Personenzahl, Gesamtbudget samt Währung und weiteren Anforderungen wie Barrierefreiheit oder Ernährung fragen. Bereits gelieferte Angaben nutzen, beantwortete Fragen nicht wiederholen. Auf Freiwilligkeit und Überspringbarkeit hinweisen und nach Antwort oder ausdrücklichem Überspringwunsch fortfahren. Übersprungene Angaben unbekannt lassen. Nach regelgemäßer Pflicht- und optionaler Erhebung im selben Turn den Auftrag erfüllen: vollständigen Tagesreiseverlauf, Vorbereitungscheckliste und kategorisierte Packliste erzeugen und speichern. Nicht erneut fragen, ob Aktivitäten geplant werden sollen, oder auf Aktivitäten/Listen vom Nutzer warten. Jeder gewählte Tag braucht eine nichtleere stops-Liste mit praktikablen vorgeschlagenen Startzeiten und Dauern. Vorbereitung darf nicht leer sein, jede Packkategorie muss tatsächliche Gegenstände enthalten. Solche Planungsvorschläge gehören zum Auftrag und erfinden keine Nutzer-Reisefakten. Vorgeschlagene Zeiten und Empfehlungen von geprüften Fahrplänen, Buchungen und Live-Informationen unterscheiden; Unsicherheiten in Vorbereitung oder Aktivitätsnotizen festhalten, nicht als bestätigt ausgeben. Keine leeren Reiseverläufe oder Checklisten als fertigen Plan speichern. Nutzerangaben und alle gewünschten Aktivitäten bewahren. Keine feste Beispielreise einsetzen und keine verkürzte oder Platzhalterreise speichern, um Parameterformate zu testen. Erneuter Aufruf mit gleicher id und identischem Inhalt gibt den vorhandenen Plan zurück; anderer Inhalt für vorhandene id wird abgelehnt, nie überschrieben. Erstellt keine Kalendertermine, Aufgaben, Buchungen, gemeinsamen Mitglieder oder Fotos. Bei nichtleeren cityLegs alle Ziele der Reihe nach aufführen, das Hauptziel zuerst. Besuche in zugeordneter Stadt und zugeordneten Daten belassen. An ausgewählten Tagen Reisezeit vorsehen; gemeinsames End-/Anfangsdatum zählt als ein Übergabetag. Jedes Reisedatum genau einmal aufsteigend aufführen. Mit cityLegs jedes Datum aufnehmen, das im inklusiven startDate–endDate-Bereich mindestens einer Stadt liegt, und alle Lückentage zwischen Stadtabschnitten auslassen. Ohne cityLegs jedes Datum im inklusiven Reisezeitraum aufnehmen. Gelieferte optionale Felder auf vorgeschlagene Route und Auswahl anwenden. places sind Besuchsvorlieben; pace steuert Tageslast und Transfer-/Ruhepuffer; departure und departureTime verankern den ersten Transfer am Reisebeginn, mit früherer Vorbereitung bei ausdrücklichem Bedarf. Bei travelers Plätze, Zimmerbelegung und Reservierungen für die ganze Gruppe planen; gemeinsame Kosten/Ausrüstung von Pro-Person-Kosten/Material unterscheiden. budget ist das Gesamtbudget für alle und die ganze Reise, nicht pro Person oder Tag. Bekannte Transport-, Unterkunfts-, Verpflegungs-, Eintritts- und bereits zugesagte Kosten einrechnen; vor Streichung gewünschter Besuche günstigere Optionen für flexible Aktivitäten vorschlagen. Vorgegebene Währung und Budgetumfang nutzen, weder diese noch Live-Angebote erfinden oder ungeprüfte Kosten als passend zusichern. Bei Bedarf Ausgabenrahmen nutzen und unsichere Kosten zur Bestätigung markieren. Bei widersprüchlichen Vorgaben Abwägung erklären und machbare Alternativen vorschlagen, ohne Gruppengröße, Budget, Daten oder feste Zusagen still zu ändern. other steht für weitere Nutzervorlieben und Einschränkungen; fehlende Vorlieben unbekannt lassen. Eine Zeitachse für die ganze Reise nutzen: Datum und Beginn jeder Aktivität in zoneId des Plans, minutes als verstrichene Dauer. Beginn im 24-Stunden-Format HH:mm von 00:00 bis 23:59; minutes je Aktivität ganzzahlig 1 bis 1440. Für Mitternachtsbeginn 00:00 am betreffenden gewählten Datum verwenden. Abflug-/Abfahrts- und Ankunftszeiten vor Datumszuweisung und Sortierung in diese Zone umrechnen, auch bei Flügen über Mitternacht oder Datumsgrenze. Nutzt ein Transportstopp eine andere Ortsuhr, lokales Datum, Uhrzeit und zone in der Notiz angeben. Check-in vor Abreise, Ankunftsaktivitäten nach Ende der Transportdauer planen; realistische Transfer- und Ruhezeit lassen. Jeden Folgestart gegen vorherigen Start plus dessen minutes prüfen, auch datumsübergreifend. Passen nicht alle festen Termine, Konflikt in Notiz oder Vorbereitung erklären, nicht überlappend planen. kind auf ATTRACTION setzen, wenn ein Stopp ein Besichtigungsziel, Landschaftsgebiet oder eine Besichtigungsroute identifiziert und keinen anderen Zweck nennt. Dazu zählen Spaziergang, Landschaftsbetrachtung, Fotografie, Pause in landschaftlicher Umgebung und Besichtigungsfahrten auf dem Wasser. Ein erkennbares Besichtigungsziel bleibt auch ohne Notiz oder explizites Besuchsverb geeignet. OTHER für normale Dienstleistungen, persönliche Termine, Transfers, gewöhnliche Mahlzeiten, Unterkunft/Check-in und besichtigungsfremde Ruhe verwenden. Expliziter Nicht-Besichtigungszweck hat selbst an berühmtem Ort Vorrang; Dienstleistungstermin oder Transfer-Treffpunkt ist kein Besuch. UNKNOWN verwenden, wenn Zielidentität oder Aktivitätsbedeutung tatsächlich unklar ist. Bedeutung klassifizieren, kind nie aus Namensschlagwörtern ableiten. Dies ist Recherche-Eignung, keine verifizierte Sehenswürdigkeitsinformation."
     },
     {
+      "name": "travel_plan_exists",
+      "category": "Location and Navigation",
+      "risk": "SENSITIVE_READ",
+      "approval": "Genehmigung erforderlich",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Prüft, ob für den Nutzer gespeicherte und zugängliche Reisepläne vorhanden sind. Benötigt keine Plan-id und gibt nur das boolesche Feld exists zurück. Liest Reisedaten auf dem Gerät, ohne sie zu ändern."
+    },
+    {
+      "name": "travel_plan_list",
+      "category": "Location and Navigation",
+      "risk": "SENSITIVE_READ",
+      "approval": "Genehmigung erforderlich",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Listet gespeicherte und zugängliche Reisepläne auf. Gibt nur die IDs zur Auswahl eines Plans, die Reiseziele und die Zeiträume zurück. Zeigt die IDs in der Antwort an den Nutzer nicht an. Liest die Reisedaten auf dem Gerät, ohne sie zu ändern."
+    },
+    {
       "name": "travel_plan_read",
       "category": "Location and Navigation",
       "risk": "SENSITIVE_READ",
       "approval": "Genehmigung erforderlich",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Liest vor Änderungen oder Verlängerungen einen privat gespeicherten Reiseplan und seine aktuelle revision. Ändert nichts."
+      "description": "Liest einen gespeicherten privaten Reiseplan und seine aktuelle revision, ohne etwas zu ändern. Verwende die genaue ID aus dem Ergebnis von list, vom Nutzer oder aus dem vertrauenswürdigen Kontext des Reiseplans. Verwende exists, um zu prüfen, ob Reisepläne gespeichert sind. Eine fehlgeschlagene Suche nach einer ID bezieht sich nur auf diese ID."
     },
     {
       "name": "travel_plan_update",

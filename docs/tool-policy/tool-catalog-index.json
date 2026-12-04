@@ -19,98 +19,98 @@
     "th",
     "vi"
   ],
-  "toolCount": 145,
+  "toolCount": 147,
   "categoryCount": 11,
   "localeFiles": [
     {
       "locale": "en",
       "path": "/FoneClaw/ToolPolicy/tool-catalog.json",
-      "size": 89155,
-      "sha256": "ea3983ffbc458cfa5039124d23800311876320983afe0f5fb11cfaf7b5eca24f"
+      "size": 90208,
+      "sha256": "47e19f6cb02d2a97da113de0fe3283b5bcf221c5d681f74716b7c93a56c252e9"
     },
     {
       "locale": "zh-CN",
       "path": "/FoneClaw/ToolPolicy/tool-catalog.zh-CN.json",
-      "size": 83815,
-      "sha256": "0a5f51feb34cdbaa0b5c34231e7bcca801ea32562a3a0fd46254c39943ef2f0e"
+      "size": 84879,
+      "sha256": "bf67833f3cfabafc934ee3803aceac5c4ef0d384cb2308a7886e7210e71bd530"
     },
     {
       "locale": "zh-HK",
       "path": "/FoneClaw/ToolPolicy/tool-catalog.zh-HK.json",
-      "size": 83724,
-      "sha256": "cb4793bbb5141932fcd02bff1104347a3d4fd2a97cf2693d5cfbf406cfca1f8e"
+      "size": 84809,
+      "sha256": "cb9e3cac9aab63f183eb22242a1f4f23083cd7d9d618272dcb945c162dd226f8"
     },
     {
       "locale": "zh-TW",
       "path": "/FoneClaw/ToolPolicy/tool-catalog.zh-TW.json",
-      "size": 83931,
-      "sha256": "00b211b8359d7206a93fd9c21cb29b6d6538a31611e02345b3d12f5d24020cc0"
+      "size": 85004,
+      "sha256": "186c0733019d5ad0285f067071fade84faf3366cfb1b8d6fad1c38462c6966e6"
     },
     {
       "locale": "ja",
       "path": "/FoneClaw/ToolPolicy/tool-catalog.ja.json",
-      "size": 105878,
-      "sha256": "7bcb8139376022edd9773f5cb2efb0f03311a85e45ba0e9617c3b83f829349c4"
+      "size": 107310,
+      "sha256": "3bbbce83cdc69656641a9d551a6b4fc5aff7c85fe4513b28b6146248e17735cc"
     },
     {
       "locale": "ko",
       "path": "/FoneClaw/ToolPolicy/tool-catalog.ko.json",
-      "size": 99031,
-      "sha256": "124eecf782bdc3ab0eeb398d5aa15edcdabefdd0f116585c4308683f4afec251"
+      "size": 100360,
+      "sha256": "cfef64fb44681571b122fba6ff84f93c4662374a39fd70fe9e0305cd7d6bb3af"
     },
     {
       "locale": "es",
       "path": "/FoneClaw/ToolPolicy/tool-catalog.es.json",
-      "size": 96356,
-      "sha256": "e3ae328c0b4b7457509d6bc7f0bb9540507e481366ba322fc22bea7194c69c1b"
+      "size": 97573,
+      "sha256": "df4a49d7a0c322c8d70b50eda8ef04ec47085ee75b20055a8812574c4563a407"
     },
     {
       "locale": "pt",
       "path": "/FoneClaw/ToolPolicy/tool-catalog.pt.json",
-      "size": 93889,
-      "sha256": "355b226b9f3c679dbfacf90ae67b3bf7bab9b166a1cce5926e058092e56bce3b"
+      "size": 95137,
+      "sha256": "f62443dd654942cb52f805bdb14aadca4f4f94b41657b0c008b8507c13fca184"
     },
     {
       "locale": "ru",
       "path": "/FoneClaw/ToolPolicy/tool-catalog.ru.json",
-      "size": 143472,
-      "sha256": "17b1acb1ec5747338b0d8cada5796d57e2f3af0eee866ff414db1c089cac8b2f"
+      "size": 145292,
+      "sha256": "57f65adbc3250c344ffe54ec7e50f446002f22ab88fc9f1b6c721e37edf94b92"
     },
     {
       "locale": "fr",
       "path": "/FoneClaw/ToolPolicy/tool-catalog.fr.json",
-      "size": 101026,
-      "sha256": "570793037a97afff39d963c10595abaf705660a12dc5374e8938c88ee6ac5ee4"
+      "size": 102380,
+      "sha256": "f5700c20ab0269187641dad7ea7253c47f6a0356b1773def1dd92ebeae1e5d2a"
     },
     {
       "locale": "de",
       "path": "/FoneClaw/ToolPolicy/tool-catalog.de.json",
-      "size": 99740,
-      "sha256": "e7108013fa5462226917acf18e1fe62eec21a4bb1f585393a0df91760af714c1"
+      "size": 101058,
+      "sha256": "1cfec69c717e98b33e9f8b52551ad6d4f135da9ebf89c6726f7a23f0379acf10"
     },
     {
       "locale": "ar",
       "path": "/FoneClaw/ToolPolicy/tool-catalog.ar.json",
-      "size": 115189,
-      "sha256": "0a2a88dc7db6902a81e96ba866565aa84fb97b7a88dd8abc0f47b367f7c9b0d8"
+      "size": 116766,
+      "sha256": "e2b854fad9f763fa90a768cd82ed690d9c44f3be24bda73c7d49e847dd5301c4"
     },
     {
       "locale": "in",
       "path": "/FoneClaw/ToolPolicy/tool-catalog.in.json",
-      "size": 92310,
-      "sha256": "7361222040c0dc1febede37af0483ffef0025f7d055192848feef45d300d35ce"
+      "size": 93610,
+      "sha256": "c69e5a4e275d89efec8d225a75e3ac1ee7b7c0be54c29f21ec7a0f892c2f9b8f"
     },
     {
       "locale": "th",
       "path": "/FoneClaw/ToolPolicy/tool-catalog.th.json",
-      "size": 162400,
-      "sha256": "0aa30cd101ac28e6cdd689a03f5e1cb95c6053da1fc70ea290407073a3c09a51"
+      "size": 164603,
+      "sha256": "fd64ee8bc9008a11185742d222d8f17919e321a41dc6ce67af5b140b8db255ab"
     },
     {
       "locale": "vi",
       "path": "/FoneClaw/ToolPolicy/tool-catalog.vi.json",
-      "size": 104455,
-      "sha256": "e5ba4e4666a2c91099f38978acdd5699e6de639330260d85b3775690f3e928cf"
+      "size": 105940,
+      "sha256": "4b1ff0c3cec57bdb3987ba59161cff4bfef2a50b56b038df94f83c399fb99b81"
     }
   ]
 }

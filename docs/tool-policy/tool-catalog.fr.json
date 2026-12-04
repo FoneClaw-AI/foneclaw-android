@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "fr",
   "fallbackLocale": "en",
-  "toolCount": 145,
+  "toolCount": 147,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "Rechercher des outils ou des fonctionnalités",
@@ -39,7 +39,7 @@
     {
       "name": "Location and Navigation",
       "displayName": "Localisation et navigation",
-      "toolCount": 7
+      "toolCount": 9
     },
     {
       "name": "Mail",
@@ -273,7 +273,7 @@
       "risk": "SENSITIVE_READ",
       "approval": "Approbation requise",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Renvoie un instantané compact de l’activité récente des applications depuis Android UsageStats. Nécessite l’accès aux données d’utilisation. En l’absence d’activité récente disponible, renvoie status=skipped pour permettre les autres contrôles d’état. Ce n’est pas un moniteur en direct des processus en arrière-plan."
+      "description": "Lit dans Android UsageStats les données d’utilisation récente des applications et le temps cumulé au premier plan. Nécessite l’accès aux données d’utilisation. En l’absence de données récentes, renvoie status=skipped. Si l’accès n’est pas accordé, utilisez les autres vérifications disponibles. Ces données ne permettent ni de voir l’activité des applications en arrière-plan, ni de les classer par consommation de batterie, ni de déterminer la cause de l’échauffement de l’appareil."
     },
     {
       "name": "device_app_permission_audit",
@@ -676,12 +676,28 @@
       "description": "Enregistre un nouveau voyage complet demandé par l’utilisateur avec les champs déclarés et des listes structurées. Utilisez l’id exact du nouveau plan fourni par le contexte de l’hôte, sinon un id explicite et stable. L’hôte gère revision, les horodatages et l’appartenance au plugin ; il initialise revision 0 et templateId dans le JSON du modèle ne peut changer cette appartenance. Avant de créer, recueillez destination ou parcours ordonné des villes, dates de début et fin de chaque ville, lieu de départ et heure valide en HH:mm. Pour ces faits obligatoires, utilisez seulement les informations fournies ou explicitement acceptées par l’utilisateur. Demandez celles qui manquent ; ne créez ni ne prétendez enregistrer avant leur complétude. N’inventez pas de champs à partir d’un autre voyage enregistré, de la position actuelle ou d’une heure par défaut. Demandez aussi une fois les préférences de visites, le rythme, le nombre de voyageurs, le budget total et sa devise et d’autres besoins comme l’accessibilité ou l’alimentation ; ils sont facultatifs. Réutilisez les données fournies sans répéter les questions résolues. Expliquez qu’ils peuvent être omis et poursuivez après réponse ou demande explicite de les ignorer. Laissez les données omises inconnues, sans invention. Après cette collecte obligatoire et facultative, accomplissez la demande dans le même tour : générez et enregistrez un itinéraire quotidien complet, une liste de préparatifs et une liste de bagages par catégorie. Ne demandez pas s’il faut organiser des activités et n’attendez pas que l’utilisateur fournisse activités ou listes. Chaque jour sélectionné doit avoir une liste stops non vide avec heures de début proposées et durées réalistes. Les préparatifs doivent être non vides et chaque catégorie de bagages doit contenir des articles réels. Ces propositions font partie de la demande et ne sont pas une invention des faits du voyage. Distinguez horaires et propositions des horaires de transport, réservations et informations en direct vérifiés ; consignez les incertitudes dans les préparatifs ou notes sans les présenter comme confirmées. N’enregistrez pas d’itinéraire ou listes vides comme plan terminé. Préservez les informations fournies et toutes les activités demandées. Ne substituez pas un exemple fixe et n’enregistrez pas de voyage raccourci ou provisoire pour tester un format de paramètres. Réessayer un contenu identique avec le même id renvoie le plan existant ; un contenu différent pour un id existant est refusé, jamais écrasé. Ne crée ni événements de calendrier, ni tâches, ni réservations, ni membres partagés, ni photos. Si cityLegs n’est pas vide, listez tous les lieux de destination dans l’ordre, le principal en premier. Gardez les visites dans leur ville et leurs dates assignées. Prévoyez le transport aux dates sélectionnées ; une date commune de fin/début compte comme une seule journée de transition. Listez chaque date une seule fois, par ordre croissant. Avec cityLegs, incluez toutes les dates couvertes par l’intervalle inclusif startDate–endDate d’au moins une ville et omettez toutes les dates entre les étapes urbaines. Sans cityLegs, incluez chaque date de la période inclusive du voyage. Appliquez les champs facultatifs fournis au parcours et aux choix proposés. places décrit les préférences de visites ; pace ajuste la charge quotidienne et les marges de transfert/repos ; departure et departureTime ancrent le premier trajet au début du voyage, avec préparation antérieure si explicitement nécessaire. Avec travelers, prévoyez sièges, occupation des chambres et réservations pour tout le groupe, en distinguant coûts/équipements partagés et frais/fournitures par personne. budget est le total de tout le groupe et de tout le voyage, pas par voyageur ni par jour. Intégrez transport, logement, repas, entrées et dépenses déjà engagées lorsqu’ils sont connus ; proposez des options économiques pour les activités flexibles avant de supprimer les visites demandées. Utilisez la devise et le périmètre budgétaire fournis ; n’inventez ni ceux-ci, ni tarifs en direct, ni garantie que des frais non vérifiés respectent le budget. Prévoyez des enveloppes de dépenses si utile et marquez les coûts incertains à confirmer. Si les contraintes se contredisent, expliquez le compromis et proposez des alternatives faisables sans modifier silencieusement effectif, budget, dates ou engagements fixes. other représente les préférences et restrictions supplémentaires ; laissez inconnues les préférences absentes. Utilisez une seule chronologie : toutes les dates et heures de début sont dans le zoneId du plan, et minutes est la durée écoulée. Début au format HH:mm sur 24 heures, de 00:00 à 23:59 ; minutes entier de 1 à 1440 par activité. À minuit, utilisez 00:00 à la date sélectionnée concernée. Convertissez départ et arrivée dans ce fuseau avant d’attribuer dates et ordre, y compris pour les vols franchissant minuit ou la ligne de changement de date. Si une étape de transport utilise une autre heure locale, notez date, heure et zone locales. Placez l’enregistrement avant le départ et les activités d’arrivée après la fin de la durée du transport ; laissez des marges réalistes de correspondance et repos. Vérifiez que chaque étape suivante commence au plus tôt à l’heure de début précédente plus ses minutes, même entre dates. Si tous les engagements fixes ne tiennent pas, expliquez le conflit dans une note ou les préparatifs sans les superposer. Définissez kind à ATTRACTION pour une destination touristique, zone panoramique ou route touristique sans but déclaré autre que la visite. Le tourisme inclut promenade, contemplation, photographie, pause dans le cadre paysager et croisières touristiques. Une destination touristique identifiable reste admissible avec notes vides ou sans verbe explicite de visite. Utilisez OTHER pour services ordinaires, rendez-vous personnels, transferts, repas ordinaires, logement/enregistrement ou repos sans lien touristique. Un but explicitement non touristique prime même dans un lieu célèbre ; un rendez-vous de service ou point de rencontre de transfert n’est pas une visite. Utilisez UNKNOWN si l’identité du lieu ou le sens de l’activité est réellement ambigu. Classez le sens de l’activité, jamais kind d’après les mots du nom. Il s’agit d’admissibilité à la recherche, pas de faits touristiques vérifiés."
     },
     {
+      "name": "travel_plan_exists",
+      "category": "Location and Navigation",
+      "risk": "SENSITIVE_READ",
+      "approval": "Approbation requise",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Vérifie si l’utilisateur a des plans de voyage enregistrés et accessibles. Ne prend aucun id de plan et renvoie uniquement le champ booléen exists. Lit les données de voyage de l’appareil sans les modifier."
+    },
+    {
+      "name": "travel_plan_list",
+      "category": "Location and Navigation",
+      "risk": "SENSITIVE_READ",
+      "approval": "Approbation requise",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Liste les plans de voyage enregistrés et accessibles. Renvoie uniquement les ID permettant de sélectionner un plan, les destinations et les plages de dates. Les ID ne sont pas affichés dans la réponse à l’utilisateur. Lit les données de voyage de l’appareil sans les modifier."
+    },
+    {
       "name": "travel_plan_read",
       "category": "Location and Navigation",
       "risk": "SENSITIVE_READ",
       "approval": "Approbation requise",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Lit un itinéraire privé enregistré et sa revision actuelle avant de le modifier ou de le prolonger. Ne change rien."
+      "description": "Lit un seul plan de voyage privé enregistré et sa revision actuelle sans le modifier. Utilisez l’ID exact issu du résultat de list, fourni par l’utilisateur ou obtenu dans un contexte de plan de voyage fiable. Utilisez exists pour vérifier si des plans sont enregistrés. Un échec de recherche par ID ne concerne que cet ID."
     },
     {
       "name": "travel_plan_update",
