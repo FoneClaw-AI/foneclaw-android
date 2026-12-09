@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.4.2
+
+- Continue eligible scheduled tasks in the app, see clearer status messages, and review partial results when available
+- Start listening to news reports opened from notifications, with more reliable playback
+- See when a chat reply was cut off, and experience less flicker in the message bar
+- When web search is enabled, supported chat models can search the web directly
+- In the direct-install editions, the floating assistant adjusts its position when you rotate the screen or switch displays on a foldable phone
+
 ## v0.4.1
 
 - Find and favorite reusable prompts in the new What I Can Do tab

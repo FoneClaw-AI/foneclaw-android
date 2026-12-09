@@ -1033,7 +1033,7 @@
       "risk": "EXTERNAL_EFFECT",
       "approval": "Approbation requise",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Crée une automatisation locale à heure fixe, gérée dans la page latérale Automatisations. Exécution sans surveillance vers l’heure locale indiquée ; Android peut la retarder. Résultats par notifications système. Seule la recherche web en lecture seule est permise sans surveillance. Pas de date cible : once désigne la prochaine occurrence de hour/minute après création, pas une date future arbitraire. Une date dans prompt ne modifie pas l’horaire. Renvoie l’id créé."
+      "description": "Crée une automatisation déclenchée à une heure donnée depuis la rubrique Automatisations de la barre latérale. Les consignes qui n’ont pas besoin de contexte supplémentaire peuvent s’exécuter dans le cloud avec les points IA habituels même si le téléphone est hors ligne ; les tâches locales suivent la planification d’Android. Le cloud reçoit uniquement la consigne enregistrée et les outils approuvés, jamais l’historique de ce chat. Une tâche qui a besoin de cette conversation la lit sur le téléphone pour le modèle sélectionné dans l’application. Il n’y a pas de paramètre de date cible : once désigne la prochaine occurrence de hour/minute après la création, pas une date future arbitraire. N’affirmez pas qu’une date indiquée dans prompt modifie la planification. Renvoie l’id de la tâche créée."
     },
     {
       "name": "scheduled_task_delete",

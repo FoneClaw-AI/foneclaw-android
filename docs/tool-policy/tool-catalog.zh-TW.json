@@ -1033,7 +1033,7 @@
       "risk": "EXTERNAL_EFFECT",
       "approval": "需要核准",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "建立本機定時自動化，由側欄自動化頁管理。於指定本地時間附近無人值守執行，Android 可能延遲。結果以系統通知送達。無人值守僅允許唯讀網頁研究。沒有目標日期參數：once 是建立後 hour/minute 的下一次出現，不是任意未來日期。不要聲稱 prompt 內的日期會改變排程。回傳建立的任務 id。"
+      "description": "在側邊欄的「自動化」建立定時觸發的自動化。不需額外脈絡的指令可在手機離線時於雲端執行，使用一般 AI 點數；本機工作則遵循 Android 的排程。雲端只接收已儲存的指令與獲准使用的工具，不會收到這段對話的歷史紀錄。需要這段對話的任務會在手機上讀取對話，供應用程式選用的模型使用。沒有目標日期參數：once 表示建立後 hour/minute 的下一次出現，而不是任意未來日期。不要聲稱在 prompt 中寫入日期會改變排程。回傳已建立的任務 id。"
     },
     {
       "name": "scheduled_task_delete",

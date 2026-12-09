@@ -1033,7 +1033,7 @@
       "risk": "EXTERNAL_EFFECT",
       "approval": "Requer aprovação",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Cria automação local por horário, gerenciada na página lateral de Automações. Executa sem supervisão perto do horário local; Android pode atrasar. Resultados por notificações do sistema. Só pesquisa web de leitura é permitida sem supervisão. Não há parâmetro de data: once é a próxima ocorrência de hour/minute após criação, não data futura arbitrária. Uma data no prompt não altera a agenda. Retorna o id criado."
+      "description": "Cria uma automação por horário na seção Automações da barra lateral. Instruções que não precisam de contexto adicional podem ser executadas na nuvem com pontos normais de IA mesmo com o telefone offline; o trabalho local segue o agendamento do Android. A execução na nuvem recebe apenas a instrução salva e as ferramentas aprovadas, nunca o histórico deste chat. Se uma tarefa precisar desta conversa, ela a lerá no telefone para o modelo selecionado no aplicativo. Não há parâmetro de data-alvo: once indica a próxima ocorrência de hour/minute após a criação, não uma data futura arbitrária. Não afirme que uma data escrita no prompt altera o agendamento. Retorna o id da tarefa criada."
     },
     {
       "name": "scheduled_task_delete",

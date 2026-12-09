@@ -1033,7 +1033,7 @@
       "risk": "EXTERNAL_EFFECT",
       "approval": "Requiere aprobación",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Crea automatización local por hora, gestionada en la página lateral de Automatizaciones. Se ejecuta sin supervisión cerca de la hora local indicada; Android puede retrasarla. Resultados por notificaciones del sistema. Solo permite investigación web de lectura en ejecuciones desatendidas. No hay fecha objetivo: once es la próxima hora/minuto tras crearla, no una fecha futura arbitraria. Una fecha en prompt no cambia el horario. Devuelve el id creado."
+      "description": "Crea una automatización programada desde la sección Automatizaciones de la barra lateral. Las instrucciones que no necesitan contexto adicional pueden ejecutarse en la nube con puntos de IA normales mientras el teléfono está sin conexión; las tareas locales se rigen por la programación de Android. En la nube solo se reciben la instrucción guardada y las herramientas aprobadas, nunca el historial de este chat. Si una tarea necesita esta conversación, la lee en el teléfono para el modelo seleccionado en la aplicación. No hay parámetro de fecha objetivo: once significa la próxima vez que coincidan hour/minute después de la creación, no una fecha futura arbitraria. No afirmes que una fecha escrita en prompt cambia el horario. Devuelve el id de la tarea creada."
     },
     {
       "name": "scheduled_task_delete",

@@ -1033,7 +1033,7 @@
       "risk": "EXTERNAL_EFFECT",
       "approval": "Perlu persetujuan",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Buat otomasi lokal berbasis waktu di halaman Otomasi bilah samping. Berjalan tanpa pengawasan sekitar waktu lokal yang ditentukan; Android dapat menunda. Hasil lewat notifikasi sistem. Hanya riset web baca-saja saat tanpa pengawasan. Tidak ada tanggal target: once berarti hour/minute berikutnya setelah dibuat, bukan tanggal masa depan sembarang. Tanggal dalam prompt tidak mengubah jadwal. Mengembalikan id tugas."
+      "description": "Buat otomasi yang dipicu pada waktu tertentu dari bagian Otomasi di bilah samping. Instruksi yang tidak memerlukan konteks tambahan dapat berjalan di cloud dengan poin AI reguler saat ponsel luring; tugas lokal mengikuti penjadwalan Android. Eksekusi cloud hanya menerima instruksi tersimpan dan alat yang disetujui, bukan riwayat chat ini. Jika tugas memerlukan percakapan ini, percakapan dibaca di ponsel untuk model yang dipilih di aplikasi. Tidak ada parameter tanggal target: once berarti kemunculan hour/minute berikutnya setelah otomasi dibuat, bukan sembarang tanggal pada masa mendatang. Jangan menyatakan bahwa tanggal di dalam prompt mengubah jadwal. Mengembalikan id tugas yang dibuat."
     },
     {
       "name": "scheduled_task_delete",

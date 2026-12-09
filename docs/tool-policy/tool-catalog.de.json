@@ -1033,7 +1033,7 @@
       "risk": "EXTERNAL_EFFECT",
       "approval": "Genehmigung erforderlich",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Erstellt eine lokale zeitgesteuerte Automatisierung, verwaltet auf der Seitenleisten-Seite Automatisierungen. Läuft unbeaufsichtigt ungefähr zur lokalen Uhrzeit; Android kann verzögern. Ergebnisse per Systembenachrichtigung. Unbeaufsichtigt ist nur lesende Webrecherche erlaubt. Kein Zieldatum: once bedeutet das nächste hour/minute nach Erstellung, kein beliebiges künftiges Datum. Ein Datum in prompt ändert nicht den Zeitplan. Liefert die erstellte Aufgaben-id."
+      "description": "Erstellt eine zeitgesteuerte Automatisierung im Seitenleistenbereich „Automatisierungen“. Anweisungen ohne zusätzlichen Kontext können mit regulären KI-Punkten in der Cloud ausgeführt werden, auch wenn das Telefon offline ist. Lokale Aufgaben folgen der Zeitplanung von Android. Die Cloud erhält nur die gespeicherte Anweisung und genehmigte Werkzeuge, niemals den Verlauf dieses Chats. Benötigt eine Aufgabe dieses Gespräch, liest sie es auf dem Telefon für das in der App ausgewählte Modell. Es gibt keinen Parameter für ein Zieldatum: once bezeichnet das nächste Eintreten von hour/minute nach der Erstellung, kein beliebiges künftiges Datum. Behaupte nicht, dass ein Datum im prompt den Zeitplan ändert. Gibt die id der erstellten Aufgabe zurück."
     },
     {
       "name": "scheduled_task_delete",

@@ -1033,7 +1033,7 @@
       "risk": "EXTERNAL_EFFECT",
       "approval": "Cần phê duyệt",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Tạo tự động hóa theo giờ cục bộ, quản lý ở trang Tự động hóa trên thanh bên. Chạy không giám sát gần giờ đã định; Android có thể trì hoãn. Kết quả qua thông báo hệ thống. Khi không giám sát chỉ cho phép nghiên cứu web chỉ đọc. Không có ngày đích: once là lần hour/minute tiếp theo sau tạo, không phải ngày tương lai tùy ý. Ngày trong prompt không đổi lịch. Trả id tác vụ."
+      "description": "Tạo tác vụ tự động kích hoạt theo giờ trong mục Tự động hóa ở thanh bên. Chỉ dẫn không cần ngữ cảnh bổ sung có thể chạy trên đám mây bằng điểm AI thông thường ngay cả khi điện thoại ngoại tuyến; tác vụ cục bộ tuân theo cơ chế lập lịch của Android. Đám mây chỉ nhận chỉ dẫn đã lưu và các công cụ được phê duyệt, không bao giờ nhận lịch sử cuộc trò chuyện này. Tác vụ cần cuộc trò chuyện này sẽ đọc nội dung trên điện thoại cho mô hình đã chọn trong ứng dụng. Không có tham số ngày đích: once là thời điểm hour/minute kế tiếp sau khi tạo, không phải một ngày bất kỳ trong tương lai. Đừng khẳng định rằng ngày ghi trong prompt sẽ thay đổi lịch. Trả về id của tác vụ đã tạo."
     },
     {
       "name": "scheduled_task_delete",
