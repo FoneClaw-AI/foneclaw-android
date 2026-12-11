@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.4.3
+
+- Open the redesigned Message Center from the bell, filter by source or read status, and return to the screen you were on
+- Switch between home tabs and chats more smoothly, and see the selected model more clearly
+- Select and delete multiple items in Information Inbox. Refreshing email headers no longer clears saved previews
+- Scroll more smoothly in the Marketplace
+- Select all matching recordings or collections from the list toolbar
+- In the direct-install editions, eligible screenshot to-do replies in chat now offer a shortcut to Notes
+
 ## v0.4.2
 
 - Continue eligible scheduled tasks in the app, see clearer status messages, and review partial results when available
