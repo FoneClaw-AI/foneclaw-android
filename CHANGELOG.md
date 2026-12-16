@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.4.5
+
+- View events and to-dos in Calendar, ask the assistant to add an event for your confirmation, and set countdown reminders.
+- Edit and resend an earlier message, or start a suggested conversation from a plugin and continue it later.
+- In FoneClaw Lite on Google Play, enable the floating assistant to ask about what’s on screen. You approve each screen capture.
+
 ## v0.4.3
 
 - Open the redesigned Message Center from the bell, filter by source or read status, and return to the screen you were on
