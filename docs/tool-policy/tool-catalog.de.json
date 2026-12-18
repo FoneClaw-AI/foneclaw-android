@@ -1033,7 +1033,7 @@
       "risk": "EXTERNAL_EFFECT",
       "approval": "Genehmigung erforderlich",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Erstellt eine zeitgesteuerte Automatisierung im Seitenleistenbereich „Automatisierungen“. Anweisungen ohne zusätzlichen Kontext können mit regulären KI-Punkten in der Cloud ausgeführt werden, auch wenn das Telefon offline ist. Lokale Aufgaben folgen der Zeitplanung von Android. Die Cloud erhält nur die gespeicherte Anweisung und genehmigte Werkzeuge, niemals den Verlauf dieses Chats. Benötigt eine Aufgabe dieses Gespräch, liest sie es auf dem Telefon für das in der App ausgewählte Modell. Es gibt keinen Parameter für ein Zieldatum: once bezeichnet das nächste Eintreten von hour/minute nach der Erstellung, kein beliebiges künftiges Datum. Behaupte nicht, dass ein Datum im prompt den Zeitplan ändert. Gibt die id der erstellten Aufgabe zurück."
+      "description": "Erstellt eine zeitgesteuerte Automatisierung im Seitenleistenbereich „Automatisierungen“. Anweisungen ohne zusätzlichen Kontext können mit regulären KI-Punkten in der Cloud ausgeführt werden, auch wenn das Telefon offline ist. Lokale Aufgaben folgen der Zeitplanung von Android. Die Cloud erhält nur die gespeicherte Anweisung und genehmigte Werkzeuge, niemals den Verlauf dieses Chats. Benötigt eine Aufgabe dieses Gespräch, liest sie es auf dem Telefon für das in der App ausgewählte Modell. Es gibt keinen Parameter für ein Zieldatum: once bezeichnet das nächste Eintreten von hour/minute nach der Erstellung, kein beliebiges künftiges Datum. Behaupte nicht, dass ein Datum im prompt den Zeitplan ändert. Übergib bei einer Aufgabe für ein Nachrichten-Plugin der Startseite dessen angebotene newsTemplateId. Eine normale Automatisierung der Startseite erscheint nicht im Plugin. Melde die Zugehörigkeit nur, wenn die gespeicherte templateId übereinstimmt. Gibt die id und den Typ der erstellten Aufgabe zurück."
     },
     {
       "name": "scheduled_task_delete",
@@ -1049,7 +1049,7 @@
       "risk": "LOW",
       "approval": "Automatisch",
       "approvalCode": "AUTO",
-      "description": "Listet die lokalen Automatisierungen des Nutzers (zeitgesteuerte Aufgaben) auf. Bei Hinweisen auf die Seitenleiste den Produktnamen Automations verwenden. Gibt je Aufgabe id, Titel, lokale Auslösezeit, Wiederholungsregel, Aktivierungszustand, Ausführungstyp und den wirksamen research_mode für Nachrichtenübersichten zurück. Nur lesend."
+      "description": "Listet die lokalen Automatisierungen des Nutzers (zeitgesteuerte Aufgaben) auf. Bei Hinweisen auf die Seitenleiste den Produktnamen Automations verwenden. Gibt je Aufgabe id, Titel, lokale Auslösezeit, Wiederholungsregel, Aktivierungszustand, Ausführungstyp und den wirksamen research_mode für Nachrichtenübersichten zurück. Gibt auch die templateId des Plugins zurück. Prüfe die Zugehörigkeit anhand der templateId, nicht anhand von Titel oder prompt. Nur lesend."
     },
     {
       "name": "scheduled_task_run_now",

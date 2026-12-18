@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.4.6
+
+- Connect a mailbox to read full messages, summarize email, and review suggested events or to-dos before adding them.
+- In direct-download editions, connect text messages after granting access, then browse and summarize them. Review drafts before continuing in your messaging app.
+- Find recommended scheduled-task templates and restore eligible synced tasks after signing in again.
+- Resume online news narration after an interruption.
+
 ## v0.4.5
 
 - View events and to-dos in Calendar, ask the assistant to add an event for your confirmation, and set countdown reminders.

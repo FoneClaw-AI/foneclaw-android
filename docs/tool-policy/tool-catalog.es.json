@@ -1033,7 +1033,7 @@
       "risk": "EXTERNAL_EFFECT",
       "approval": "Requiere aprobación",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Crea una automatización programada desde la sección Automatizaciones de la barra lateral. Las instrucciones que no necesitan contexto adicional pueden ejecutarse en la nube con puntos de IA normales mientras el teléfono está sin conexión; las tareas locales se rigen por la programación de Android. En la nube solo se reciben la instrucción guardada y las herramientas aprobadas, nunca el historial de este chat. Si una tarea necesita esta conversación, la lee en el teléfono para el modelo seleccionado en la aplicación. No hay parámetro de fecha objetivo: once significa la próxima vez que coincidan hour/minute después de la creación, no una fecha futura arbitraria. No afirmes que una fecha escrita en prompt cambia el horario. Devuelve el id de la tarea creada."
+      "description": "Crea una automatización programada desde la sección Automatizaciones de la barra lateral. Las instrucciones que no necesitan contexto adicional pueden ejecutarse en la nube con puntos de IA normales mientras el teléfono está sin conexión; las tareas locales se rigen por la programación de Android. En la nube solo se reciben la instrucción guardada y las herramientas aprobadas, nunca el historial de este chat. Si una tarea necesita esta conversación, la lee en el teléfono para el modelo seleccionado en la aplicación. No hay parámetro de fecha objetivo: once significa la próxima vez que coincidan hour/minute después de la creación, no una fecha futura arbitraria. No afirmes que una fecha escrita en prompt cambia el horario. Para una tarea de un complemento de noticias de Inicio, pasa el newsTemplateId que ofrece. Una automatización normal de Inicio no aparece en el complemento. Indica que pertenece al complemento solo si coincide el templateId guardado. Devuelve el id y el tipo de la tarea creada."
     },
     {
       "name": "scheduled_task_delete",
@@ -1049,7 +1049,7 @@
       "risk": "LOW",
       "approval": "Automática",
       "approvalCode": "AUTO",
-      "description": "Enumera las automatizaciones locales del usuario (tareas programadas por hora). Usa el nombre del producto Automations al dirigir al usuario a la barra lateral. Devuelve el id, título, hora local de activación, regla de repetición, estado habilitado, tipo de ejecución y research_mode efectivo para los resúmenes de noticias de cada tarea. Solo lectura."
+      "description": "Enumera las automatizaciones locales del usuario (tareas programadas por hora). Usa el nombre del producto Automations al dirigir al usuario a la barra lateral. Devuelve el id, título, hora local de activación, regla de repetición, estado habilitado, tipo de ejecución y research_mode efectivo para los resúmenes de noticias de cada tarea. También devuelve el templateId del complemento. Verifica la pertenencia mediante templateId; no la deduzcas del título ni de prompt. Solo lectura."
     },
     {
       "name": "scheduled_task_run_now",

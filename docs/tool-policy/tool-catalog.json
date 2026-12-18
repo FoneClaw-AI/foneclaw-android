@@ -1033,7 +1033,7 @@
       "risk": "EXTERNAL_EFFECT",
       "approval": "Require approval",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Create a time-triggered automation in the Automations sidebar. Self-contained instructions can run in the cloud while the phone is offline, using normal AI points; local work follows Android scheduling. Hosted execution receives the saved instruction and approved tools, never this chat's history. A task that needs this conversation reads it on the phone for the app's selected model. There is no target-date parameter: once means the next occurrence of hour/minute after creation, not an arbitrary future date. Do not claim a date embedded in prompt changes the schedule. Returns the created task id."
+      "description": "Create a time-triggered automation in the Automations sidebar. Self-contained instructions can run in the cloud while the phone is offline, using normal AI points; local work follows Android scheduling. Hosted execution receives the saved instruction and approved tools, never this chat's history. A task that needs this conversation reads it on the phone for the app's selected model. There is no target-date parameter: once means the next occurrence of hour/minute after creation, not an arbitrary future date. Do not claim a date embedded in prompt changes the schedule. For a requested Home news plugin pass its offered newsTemplateId. A plain Home automation does not appear in a plugin. Report plugin membership only when the saved templateId matches. Returns the created task id and type."
     },
     {
       "name": "scheduled_task_delete",
@@ -1049,7 +1049,7 @@
       "risk": "LOW",
       "approval": "Auto",
       "approvalCode": "AUTO",
-      "description": "List the user's local automations (time-triggered scheduled tasks). Use the product name Automations when guiding users to the sidebar. Returns each task id, title, local trigger time, repeat rule, enabled state, execution type, and effective research_mode for news briefs. Read-only."
+      "description": "List the user's local automations (time-triggered scheduled tasks). Use the product name Automations when guiding users to the sidebar. Returns each task id, title, local trigger time, repeat rule, enabled state, execution type, plugin templateId and effective research_mode for news briefs. Check templateId to verify membership, never infer it from the title or prompt. Read-only."
     },
     {
       "name": "scheduled_task_run_now",

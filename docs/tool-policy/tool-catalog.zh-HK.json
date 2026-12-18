@@ -1033,7 +1033,7 @@
       "risk": "EXTERNAL_EFFECT",
       "approval": "需要審批",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "在側欄的「自動化」建立定時自動化。毋須額外脈絡的指示可在手機離線時於雲端執行，使用一般 AI 點數；本機工作則遵循 Android 的排程。雲端只接收已儲存的指示和獲准使用的工具，絕不接收此對話的記錄。需要參考此對話的任務會在手機上讀取對話，供應用程式所選的模型使用。沒有目標日期參數：once 指建立後 hour/minute 的下一次出現，而非任意未來日期。不要聲稱在 prompt 中加入日期可更改排程。傳回已建立的任務 id。"
+      "description": "在側欄的「自動化」建立定時自動化。毋須額外脈絡的指示可在手機離線時於雲端執行，使用一般 AI 點數；本機工作則遵循 Android 的排程。雲端只接收已儲存的指示和獲准使用的工具，絕不接收此對話的記錄。需要參考此對話的任務會在手機上讀取對話，供應用程式所選的模型使用。沒有目標日期參數：once 指建立後 hour/minute 的下一次出現，而非任意未來日期。不要聲稱在 prompt 中加入日期可更改排程。為首頁新聞插件建立任務時，傳入該插件提供的 newsTemplateId。一般首頁自動化不會出現在插件中。只有已儲存的 templateId 相符，才可確認歸屬。傳回新任務的 id 和類型。"
     },
     {
       "name": "scheduled_task_delete",
@@ -1049,7 +1049,7 @@
       "risk": "LOW",
       "approval": "自動通過",
       "approvalCode": "AUTO",
-      "description": "列出用戶本機的自動化（按時間觸發的排程任務）。引導用戶前往側欄時使用產品名稱 Automations。返回每項任務的 id、標題、本機觸發時間、重複規則、啟用狀態、執行類型，以及新聞簡報實際生效的 research_mode。唯讀。"
+      "description": "列出用戶本機的自動化（按時間觸發的排程任務）。引導用戶前往側欄時使用產品名稱 Automations。返回每項任務的 id、標題、本機觸發時間、重複規則、啟用狀態、執行類型，以及新聞簡報實際生效的 research_mode。亦會傳回插件的 templateId。應核對 templateId 確認歸屬，不得按標題或 prompt 推斷。唯讀。"
     },
     {
       "name": "scheduled_task_run_now",

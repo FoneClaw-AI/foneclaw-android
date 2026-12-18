@@ -1033,7 +1033,7 @@
       "risk": "EXTERNAL_EFFECT",
       "approval": "Requer aprovação",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Cria uma automação por horário na seção Automações da barra lateral. Instruções que não precisam de contexto adicional podem ser executadas na nuvem com pontos normais de IA mesmo com o telefone offline; o trabalho local segue o agendamento do Android. A execução na nuvem recebe apenas a instrução salva e as ferramentas aprovadas, nunca o histórico deste chat. Se uma tarefa precisar desta conversa, ela a lerá no telefone para o modelo selecionado no aplicativo. Não há parâmetro de data-alvo: once indica a próxima ocorrência de hour/minute após a criação, não uma data futura arbitrária. Não afirme que uma data escrita no prompt altera o agendamento. Retorna o id da tarefa criada."
+      "description": "Cria uma automação por horário na seção Automações da barra lateral. Instruções que não precisam de contexto adicional podem ser executadas na nuvem com pontos normais de IA mesmo com o telefone offline; o trabalho local segue o agendamento do Android. A execução na nuvem recebe apenas a instrução salva e as ferramentas aprovadas, nunca o histórico deste chat. Se uma tarefa precisar desta conversa, ela a lerá no telefone para o modelo selecionado no aplicativo. Não há parâmetro de data-alvo: once indica a próxima ocorrência de hour/minute após a criação, não uma data futura arbitrária. Não afirme que uma data escrita no prompt altera o agendamento. Ao criar uma tarefa para um plugin de notícias da tela inicial, informe o newsTemplateId fornecido por ele. Uma automação comum da tela inicial não aparece no plugin. Só informe que a tarefa pertence ao plugin se o templateId salvo corresponder. Retorna o id e o tipo da tarefa criada."
     },
     {
       "name": "scheduled_task_delete",
@@ -1049,7 +1049,7 @@
       "risk": "LOW",
       "approval": "Automática",
       "approvalCode": "AUTO",
-      "description": "Lista as automações locais do usuário (tarefas agendadas por horário). Use o nome do produto Automations ao orientar o usuário para a barra lateral. Retorna id, título, horário local de disparo, regra de repetição, estado ativo, tipo de execução e research_mode efetivo para resumos de notícias de cada tarefa. Somente leitura."
+      "description": "Lista as automações locais do usuário (tarefas agendadas por horário). Use o nome do produto Automations ao orientar o usuário para a barra lateral. Retorna id, título, horário local de disparo, regra de repetição, estado ativo, tipo de execução e research_mode efetivo para resumos de notícias de cada tarefa. Também retorna o templateId do plugin. Verifique o vínculo pelo templateId, nunca pelo título ou por prompt. Somente leitura."
     },
     {
       "name": "scheduled_task_run_now",

@@ -1033,7 +1033,7 @@
       "risk": "EXTERNAL_EFFECT",
       "approval": "Perlu persetujuan",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Buat otomasi yang dipicu pada waktu tertentu dari bagian Otomasi di bilah samping. Instruksi yang tidak memerlukan konteks tambahan dapat berjalan di cloud dengan poin AI reguler saat ponsel luring; tugas lokal mengikuti penjadwalan Android. Eksekusi cloud hanya menerima instruksi tersimpan dan alat yang disetujui, bukan riwayat chat ini. Jika tugas memerlukan percakapan ini, percakapan dibaca di ponsel untuk model yang dipilih di aplikasi. Tidak ada parameter tanggal target: once berarti kemunculan hour/minute berikutnya setelah otomasi dibuat, bukan sembarang tanggal pada masa mendatang. Jangan menyatakan bahwa tanggal di dalam prompt mengubah jadwal. Mengembalikan id tugas yang dibuat."
+      "description": "Buat otomasi yang dipicu pada waktu tertentu dari bagian Otomasi di bilah samping. Instruksi yang tidak memerlukan konteks tambahan dapat berjalan di cloud dengan poin AI reguler saat ponsel luring; tugas lokal mengikuti penjadwalan Android. Eksekusi cloud hanya menerima instruksi tersimpan dan alat yang disetujui, bukan riwayat chat ini. Jika tugas memerlukan percakapan ini, percakapan dibaca di ponsel untuk model yang dipilih di aplikasi. Tidak ada parameter tanggal target: once berarti kemunculan hour/minute berikutnya setelah otomasi dibuat, bukan sembarang tanggal pada masa mendatang. Jangan menyatakan bahwa tanggal di dalam prompt mengubah jadwal. Untuk tugas plugin berita di Beranda, berikan newsTemplateId yang disediakan plugin. Otomasi Beranda biasa tidak muncul di plugin. Nyatakan bahwa tugas termasuk dalam plugin hanya jika templateId yang tersimpan cocok. Mengembalikan id dan jenis tugas yang dibuat."
     },
     {
       "name": "scheduled_task_delete",
@@ -1049,7 +1049,7 @@
       "risk": "LOW",
       "approval": "Otomatis",
       "approvalCode": "AUTO",
-      "description": "Daftar otomasi lokal pengguna (tugas terjadwal berdasarkan waktu). Gunakan nama produk Automations saat mengarahkan pengguna ke bilah samping. Kembalikan id, judul, waktu pemicu lokal, aturan pengulangan, status aktif, jenis eksekusi, serta research_mode yang efektif untuk ringkasan berita setiap tugas. Hanya-baca."
+      "description": "Daftar otomasi lokal pengguna (tugas terjadwal berdasarkan waktu). Gunakan nama produk Automations saat mengarahkan pengguna ke bilah samping. Kembalikan id, judul, waktu pemicu lokal, aturan pengulangan, status aktif, jenis eksekusi, serta research_mode yang efektif untuk ringkasan berita setiap tugas. Juga mengembalikan templateId plugin. Periksa keterkaitan melalui templateId, bukan berdasarkan judul atau prompt. Hanya-baca."
     },
     {
       "name": "scheduled_task_run_now",

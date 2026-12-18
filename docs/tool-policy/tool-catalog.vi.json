@@ -1033,7 +1033,7 @@
       "risk": "EXTERNAL_EFFECT",
       "approval": "Cần phê duyệt",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Tạo tác vụ tự động kích hoạt theo giờ trong mục Tự động hóa ở thanh bên. Chỉ dẫn không cần ngữ cảnh bổ sung có thể chạy trên đám mây bằng điểm AI thông thường ngay cả khi điện thoại ngoại tuyến; tác vụ cục bộ tuân theo cơ chế lập lịch của Android. Đám mây chỉ nhận chỉ dẫn đã lưu và các công cụ được phê duyệt, không bao giờ nhận lịch sử cuộc trò chuyện này. Tác vụ cần cuộc trò chuyện này sẽ đọc nội dung trên điện thoại cho mô hình đã chọn trong ứng dụng. Không có tham số ngày đích: once là thời điểm hour/minute kế tiếp sau khi tạo, không phải một ngày bất kỳ trong tương lai. Đừng khẳng định rằng ngày ghi trong prompt sẽ thay đổi lịch. Trả về id của tác vụ đã tạo."
+      "description": "Tạo tác vụ tự động kích hoạt theo giờ trong mục Tự động hóa ở thanh bên. Chỉ dẫn không cần ngữ cảnh bổ sung có thể chạy trên đám mây bằng điểm AI thông thường ngay cả khi điện thoại ngoại tuyến; tác vụ cục bộ tuân theo cơ chế lập lịch của Android. Đám mây chỉ nhận chỉ dẫn đã lưu và các công cụ được phê duyệt, không bao giờ nhận lịch sử cuộc trò chuyện này. Tác vụ cần cuộc trò chuyện này sẽ đọc nội dung trên điện thoại cho mô hình đã chọn trong ứng dụng. Không có tham số ngày đích: once là thời điểm hour/minute kế tiếp sau khi tạo, không phải một ngày bất kỳ trong tương lai. Đừng khẳng định rằng ngày ghi trong prompt sẽ thay đổi lịch. Khi tạo tác vụ cho tiện ích tin tức trên trang chủ, hãy truyền newsTemplateId do tiện ích cung cấp. Tác vụ tự động thông thường trên trang chủ không xuất hiện trong tiện ích. Chỉ báo tác vụ thuộc tiện ích khi templateId đã lưu trùng khớp. Trả về id và loại của tác vụ đã tạo."
     },
     {
       "name": "scheduled_task_delete",
@@ -1049,7 +1049,7 @@
       "risk": "LOW",
       "approval": "Tự động",
       "approvalCode": "AUTO",
-      "description": "Liệt kê các tự động hóa cục bộ của người dùng (tác vụ được kích hoạt theo giờ). Dùng tên sản phẩm Automations khi hướng dẫn đến thanh bên. Trả về id, tiêu đề, giờ kích hoạt địa phương, quy tắc lặp, trạng thái bật, loại thực thi và research_mode có hiệu lực cho bản tin của từng tác vụ. Chỉ đọc."
+      "description": "Liệt kê các tự động hóa cục bộ của người dùng (tác vụ được kích hoạt theo giờ). Dùng tên sản phẩm Automations khi hướng dẫn đến thanh bên. Trả về id, tiêu đề, giờ kích hoạt địa phương, quy tắc lặp, trạng thái bật, loại thực thi và research_mode có hiệu lực cho bản tin của từng tác vụ. Cũng trả về templateId của tiện ích. Dùng templateId để xác minh tác vụ thuộc tiện ích; không suy đoán từ tiêu đề hoặc prompt. Chỉ đọc."
     },
     {
       "name": "scheduled_task_run_now",
