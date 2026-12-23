@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "zh-CN",
   "fallbackLocale": "en",
-  "toolCount": 147,
+  "toolCount": 150,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "搜索工具或能力",
@@ -49,7 +49,7 @@
     {
       "name": "Communication and Contacts",
       "displayName": "通信与联系人",
-      "toolCount": 6
+      "toolCount": 9
     },
     {
       "name": "Calendar",
@@ -713,7 +713,7 @@
       "risk": "LOW",
       "approval": "自动通过",
       "approvalCode": "AUTO",
-      "description": "列出已配置的邮件帐户。查询为空时列出全部帐户；提供查询时，按帐户 ID、电子邮件、别名及模糊别名或邮件地址依次匹配，精确匹配仍可能返回多个帐户。若精确邮箱查询没有已配置的匹配项，结果可能包含带固定服务商凭据网址的 providerSetupGuide。对于 Gmail 地址，providerSetupGuide.accountConfigPreset 包含完整的非秘密 IMAP、SMTP 和用户名字段；调用 mail_account(command=save) 时须原样传递，并且只向用户询问剩余的应用专用密码。其他域名不会返回服务器预设。"
+      "description": "列出已配置的邮件帐户。查询为空时列出全部帐户；提供查询时，按帐户 ID、电子邮件、别名及模糊别名或邮件地址依次匹配，精确匹配仍可能返回多个帐户。若精确邮箱查询没有已配置的匹配项，结果可能包含 providerSetupGuide。设置帐户时，请为确切的邮件地址设置 discover=true。此操作仅使用域名查询 DNS 和 HTTPS Autodiscover。发现的服务器仅供参考，必须确认，不是预设。HTTP 401 表示需要身份验证，而不是重试密码。Microsoft 365 需要 OAuth。切勿索要 MFA 验证码。只有 accountConfigPreset 包含适用于该确切邮件地址的可信服务器字段。"
     },
     {
       "name": "mail_account_save",
@@ -778,6 +778,30 @@
       "approval": "需要审批",
       "approvalCode": "REQUIRE_APPROVAL",
       "description": "列出有限数量的 Android 联系人，可以选择按显示名称或电话号码进行过滤。需要 READ_CONTACTS 权限。仅当用户明确要求查看联系人时，将查询保留为空；当用户要求查找联系人时设置查询。"
+    },
+    {
+      "name": "inbox_count",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "需要审批",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "在 SQL 中统计符合条件的通知数量。需要总数时使用此操作，无需逐页读取列表。"
+    },
+    {
+      "name": "inbox_detail",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "需要审批",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "使用列表返回的数字 ID 读取一条通知。引用内容前先检查 truncated。"
+    },
+    {
+      "name": "inbox_list",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "需要审批",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "按时间从新到旧列出通知预览（默认 8 条）。获取下一页时保留相同的筛选条件并传入 offset=nextOffset。值为 null 时停止。"
     },
     {
       "name": "phone_dial",

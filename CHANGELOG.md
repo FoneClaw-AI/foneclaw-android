@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.4.7
+
+- Follow news as it is read aloud and jump to the matching detail.
+- Get more reliable email syncing, continue after interruptions, and select multiple messages more easily.
+- Reschedule an eligible recurring task after it fails without losing its previous run history.
+
 ## v0.4.6
 
 - Connect a mailbox to read full messages, summarize email, and review suggested events or to-dos before adding them.

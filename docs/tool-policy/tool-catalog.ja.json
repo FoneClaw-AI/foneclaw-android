@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "ja",
   "fallbackLocale": "en",
-  "toolCount": 147,
+  "toolCount": 150,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "ツールや機能を検索",
@@ -49,7 +49,7 @@
     {
       "name": "Communication and Contacts",
       "displayName": "通信と連絡先",
-      "toolCount": 6
+      "toolCount": 9
     },
     {
       "name": "Calendar",
@@ -713,7 +713,7 @@
       "risk": "LOW",
       "approval": "自動",
       "approvalCode": "AUTO",
-      "description": "設定済みのメールアカウントを一覧表示します。クエリが空の場合はすべてを表示し、指定された場合はアカウント ID、メールアドレス、エイリアス、あいまいなエイリアスまたはメールアドレスの順で照合します。完全一致でも複数件を返すことがあります。メールアドレスの完全一致がない場合、固定されたプロバイダー認証情報 URL を持つ providerSetupGuide が含まれることがあります。Gmail アドレスでは、providerSetupGuide.accountConfigPreset に非機密の IMAP、SMTP、ユーザー名フィールドがすべて含まれます。mail_account(command=save) へ変更せず渡し、不足しているアプリパスワードだけをユーザーに尋ねてください。他のドメインではサーバープリセットを返しません。"
+      "description": "設定済みのメールアカウントを一覧表示します。クエリが空の場合はすべてを表示し、指定された場合はアカウント ID、メールアドレス、エイリアス、あいまいなエイリアスまたはメールアドレスの順で照合します。完全一致でも複数件を返すことがあります。メールアドレスの完全一致で設定済みのアカウントが見つからない場合、結果に providerSetupGuide が含まれることがあります。アカウントの設定時は、対象のメールアドレスを正確に指定し、discover=true を設定してください。ドメイン部分だけを使用して DNS と HTTPS Autodiscover を確認します。検出されたサーバーは確認を要する候補であり、プリセットではありません。HTTP 401 の場合は認証が必要であり、パスワードの再試行は不要です。Microsoft 365 には OAuth が必要です。MFA コードは決して求めないでください。そのメールアドレスに対して信頼できるサーバーの設定項目を含むのは accountConfigPreset だけです。"
     },
     {
       "name": "mail_account_save",
@@ -778,6 +778,30 @@
       "approval": "承認が必要",
       "approvalCode": "REQUIRE_APPROVAL",
       "description": "限られた数の Android 連絡先をリストします。オプションで表示名または電話番号でフィルタリングできます。 READ_CONTACTS 権限が必要です。ユーザーが連絡先の表示を明示的に要求した場合にのみ、クエリを空のままにしておきます。ユーザーが連絡先の検索を要求したときにクエリを設定します。"
+    },
+    {
+      "name": "inbox_count",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "承認が必要",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "条件に一致する通知を SQL で数えます。合計件数を知りたい場合は、一覧をページごとに取得する代わりにこの操作を使います。"
+    },
+    {
+      "name": "inbox_detail",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "承認が必要",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "一覧が返した数値 ID を使用して通知を 1 件読み取ります。内容を引用する前に truncated を確認してください。"
+    },
+    {
+      "name": "inbox_list",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "承認が必要",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "通知のプレビューを新しい順に表示します（既定は 8 件）。次のページを取得するときは、同じ絞り込み条件で offset=nextOffset を指定します。値が null になったら終了します。"
     },
     {
       "name": "phone_dial",

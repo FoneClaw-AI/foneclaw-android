@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "fr",
   "fallbackLocale": "en",
-  "toolCount": 147,
+  "toolCount": 150,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "Rechercher des outils ou des fonctionnalités",
@@ -49,7 +49,7 @@
     {
       "name": "Communication and Contacts",
       "displayName": "Communication et contacts",
-      "toolCount": 6
+      "toolCount": 9
     },
     {
       "name": "Calendar",
@@ -713,7 +713,7 @@
       "risk": "LOW",
       "approval": "Automatique",
       "approvalCode": "AUTO",
-      "description": "Répertorie les comptes de messagerie configurés. Une requête vide affiche tous les comptes ; sinon, la correspondance suit l’identifiant, l’adresse e-mail, l’alias, puis l’alias ou l’adresse approximative. Une correspondance exacte peut encore renvoyer plusieurs comptes. Si une adresse exacte ne correspond à aucun compte configuré, le résultat peut inclure providerSetupGuide avec une URL fixe d’identifiants du fournisseur. Pour Gmail, providerSetupGuide.accountConfigPreset contient tous les champs IMAP, SMTP et nom d’utilisateur non secrets ; transmettez-les sans modification à mail_account(command=save) et ne demandez que le mot de passe d’application manquant. Aucun préréglage serveur n’est renvoyé pour les autres domaines."
+      "description": "Répertorie les comptes de messagerie configurés. Une requête vide affiche tous les comptes ; sinon, la correspondance suit l’identifiant, l’adresse e-mail, l’alias, puis l’alias ou l’adresse approximative. Une correspondance exacte peut encore renvoyer plusieurs comptes. Si l’adresse e-mail exacte ne correspond à aucun compte configuré, le résultat peut inclure providerSetupGuide. Lors de la configuration du compte, définissez discover=true pour l’adresse exacte. Cette opération interroge le DNS et HTTPS Autodiscover en utilisant uniquement le domaine. Les serveurs détectés sont des suggestions à confirmer, et non des préréglages. HTTP 401 exige une authentification, pas une nouvelle tentative avec le mot de passe. Microsoft 365 exige OAuth. Ne demandez jamais de code MFA. Seul accountConfigPreset contient des champs de serveur fiables pour l’adresse e-mail exacte."
     },
     {
       "name": "mail_account_save",
@@ -778,6 +778,30 @@
       "approval": "Approbation requise",
       "approvalCode": "REQUIRE_APPROVAL",
       "description": "Répertoriez un nombre limité de contacts Android, éventuellement filtrés par nom d'affichage ou numéro de téléphone. Nécessite l'autorisation READ_CONTACTS. Laissez la requête vide uniquement lorsque l'utilisateur demande explicitement à afficher les contacts ; définir une requête lorsque l'utilisateur demande à trouver un contact."
+    },
+    {
+      "name": "inbox_count",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "Approbation requise",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Compte dans SQL les notifications correspondant aux filtres. Utilisez cette opération pour obtenir le total plutôt que de parcourir les pages de la liste."
+    },
+    {
+      "name": "inbox_detail",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "Approbation requise",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Lit une notification à partir de l’identifiant numérique renvoyé par la liste. Vérifiez truncated avant de citer le contenu."
+    },
+    {
+      "name": "inbox_list",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "Approbation requise",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Affiche les aperçus des notifications de la plus récente à la plus ancienne (8 par défaut). Pour obtenir une autre page, réutilisez les mêmes filtres avec offset=nextOffset. Arrêtez-vous lorsque la valeur est null."
     },
     {
       "name": "phone_dial",

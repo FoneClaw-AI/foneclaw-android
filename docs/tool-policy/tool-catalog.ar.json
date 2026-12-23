@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "ar",
   "fallbackLocale": "en",
-  "toolCount": 147,
+  "toolCount": 150,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "ابحث عن الأدوات أو الإمكانات",
@@ -49,7 +49,7 @@
     {
       "name": "Communication and Contacts",
       "displayName": "الاتصالات وجهات الاتصال",
-      "toolCount": 6
+      "toolCount": 9
     },
     {
       "name": "Calendar",
@@ -713,7 +713,7 @@
       "risk": "LOW",
       "approval": "تلقائي",
       "approvalCode": "AUTO",
-      "description": "يسرد حسابات البريد المضبوطة. يعرض الاستعلام الفارغ جميع الحسابات؛ وعند تقديمه تتم المطابقة حسب معرّف الحساب ثم البريد الإلكتروني ثم الاسم المستعار ثم المطابقة التقريبية للاسم أو البريد. قد تعيد المطابقة التامة عدة حسابات. إذا لم يطابق استعلام بريد دقيق أي حساب مضبوط، فقد تتضمن النتيجة providerSetupGuide مع رابط ثابت لبيانات اعتماد المزوّد. لعناوين Gmail، يحتوي providerSetupGuide.accountConfigPreset على جميع حقول IMAP وSMTP واسم المستخدم غير السرية؛ مرّرها دون تغيير إلى mail_account(command=save) واطلب من المستخدم كلمة مرور التطبيق المتبقية فقط. لا يُعاد إعداد خادم مسبق للنطاقات الأخرى."
+      "description": "يسرد حسابات البريد المضبوطة. يعرض الاستعلام الفارغ جميع الحسابات؛ وعند تقديمه تتم المطابقة حسب معرّف الحساب ثم البريد الإلكتروني ثم الاسم المستعار ثم المطابقة التقريبية للاسم أو البريد. قد تعيد المطابقة التامة عدة حسابات. إذا لم يطابق عنوان البريد الإلكتروني المحدد أي حساب مضبوط، فقد تتضمن النتيجة providerSetupGuide. عند إعداد الحساب، عيّن discover=true للعنوان المحدد. يستخدم هذا النطاق فقط للاستعلام عبر DNS وHTTPS Autodiscover. الخوادم المكتشفة اقتراحات تحتاج إلى تأكيد وليست إعدادات مسبقة. يتطلب HTTP 401 مصادقة، لا إعادة المحاولة بكلمة المرور. يتطلب Microsoft 365 استخدام OAuth. لا تطلب رمز MFA أبدًا. يحتوي accountConfigPreset وحده على حقول الخادم الموثوقة لعنوان البريد الإلكتروني المحدد."
     },
     {
       "name": "mail_account_save",
@@ -778,6 +778,30 @@
       "approval": "تتطلب موافقة",
       "approvalCode": "REQUIRE_APPROVAL",
       "description": "قم بإدراج عدد محدود من جهات اتصال Android، مع تصفيتها اختياريًا حسب اسم العرض أو رقم الهاتف. يتطلب إذن READ_CONTACTS. اترك الاستعلام فارغًا فقط عندما يطلب المستخدم صراحةً عرض جهات الاتصال؛ تعيين الاستعلام عندما يطلب المستخدم العثور على جهة اتصال."
+    },
+    {
+      "name": "inbox_count",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "تتطلب موافقة",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "يحسب في SQL عدد الإشعارات المطابقة. استخدم هذه العملية للحصول على العدد الإجمالي بدلاً من تصفّح صفحات القائمة."
+    },
+    {
+      "name": "inbox_detail",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "تتطلب موافقة",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "يقرأ إشعارًا واحدًا باستخدام المعرّف الرقمي الذي تعيده القائمة. تحقّق من truncated قبل اقتباس المحتوى."
+    },
+    {
+      "name": "inbox_list",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "تتطلب موافقة",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "يعرض معاينات الإشعارات من الأحدث إلى الأقدم (8 افتراضيًا). لجلب صفحة أخرى، كرّر استخدام عوامل التصفية نفسها مع offset=nextOffset. توقّف عندما تكون القيمة null."
     },
     {
       "name": "phone_dial",

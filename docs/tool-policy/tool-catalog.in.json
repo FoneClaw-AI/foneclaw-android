@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "in",
   "fallbackLocale": "en",
-  "toolCount": 147,
+  "toolCount": 150,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "Cari alat atau kemampuan",
@@ -49,7 +49,7 @@
     {
       "name": "Communication and Contacts",
       "displayName": "Komunikasi dan kontak",
-      "toolCount": 6
+      "toolCount": 9
     },
     {
       "name": "Calendar",
@@ -713,7 +713,7 @@
       "risk": "LOW",
       "approval": "Otomatis",
       "approvalCode": "AUTO",
-      "description": "Mencantumkan akun email yang dikonfigurasi. Kueri kosong menampilkan semua akun; jika diisi, pencocokan dilakukan berdasarkan ID akun, email, alias, lalu alias atau email secara samar. Kecocokan persis tetap dapat menghasilkan beberapa akun. Jika kueri email persis tidak cocok dengan akun yang dikonfigurasi, hasilnya dapat menyertakan providerSetupGuide dengan URL kredensial penyedia tetap. Untuk alamat Gmail, providerSetupGuide.accountConfigPreset berisi semua kolom IMAP, SMTP, dan nama pengguna yang tidak rahasia; teruskan tanpa perubahan ke mail_account(command=save) dan tanyakan hanya kata sandi aplikasi yang masih diperlukan. Preset server tidak dikembalikan untuk domain lain."
+      "description": "Mencantumkan akun email yang dikonfigurasi. Kueri kosong menampilkan semua akun; jika diisi, pencocokan dilakukan berdasarkan ID akun, email, alias, lalu alias atau email secara samar. Kecocokan persis tetap dapat menghasilkan beberapa akun. Jika alamat email persis tidak cocok dengan akun yang dikonfigurasi, hasilnya dapat menyertakan providerSetupGuide. Saat menyiapkan akun, tetapkan discover=true untuk alamat persis tersebut. Pemeriksaan DNS dan HTTPS Autodiscover hanya menggunakan domain. Server yang ditemukan hanyalah saran yang perlu dikonfirmasi, bukan preset. HTTP 401 memerlukan autentikasi, bukan percobaan ulang dengan kata sandi. Microsoft 365 memerlukan OAuth. Jangan pernah meminta kode MFA. Hanya accountConfigPreset yang memuat kolom server tepercaya untuk alamat email persis tersebut."
     },
     {
       "name": "mail_account_save",
@@ -778,6 +778,30 @@
       "approval": "Perlu persetujuan",
       "approvalCode": "REQUIRE_APPROVAL",
       "description": "Buat daftar kontak Android dalam jumlah terbatas, yang dapat difilter berdasarkan nama tampilan atau nomor telepon. Membutuhkan izin READ_CONTACTS. Biarkan kueri kosong hanya ketika pengguna secara eksplisit meminta untuk melihat kontak; atur kueri ketika pengguna meminta untuk menemukan kontak."
+    },
+    {
+      "name": "inbox_count",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "Perlu persetujuan",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Menghitung notifikasi yang cocok di SQL. Gunakan operasi ini untuk mendapatkan jumlah total tanpa membuka tiap halaman daftar."
+    },
+    {
+      "name": "inbox_detail",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "Perlu persetujuan",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Membaca satu notifikasi dengan ID numerik yang dikembalikan oleh daftar. Periksa truncated sebelum mengutip isinya."
+    },
+    {
+      "name": "inbox_list",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "Perlu persetujuan",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Menampilkan pratinjau notifikasi dari yang terbaru (bawaan 8). Untuk mengambil halaman berikutnya, gunakan filter yang sama dengan offset=nextOffset. Berhenti jika nilainya null."
     },
     {
       "name": "phone_dial",

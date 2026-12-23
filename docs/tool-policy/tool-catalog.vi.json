@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "vi",
   "fallbackLocale": "en",
-  "toolCount": 147,
+  "toolCount": 150,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "Tìm kiếm công cụ hoặc khả năng",
@@ -49,7 +49,7 @@
     {
       "name": "Communication and Contacts",
       "displayName": "Liên lạc và danh bạ",
-      "toolCount": 6
+      "toolCount": 9
     },
     {
       "name": "Calendar",
@@ -713,7 +713,7 @@
       "risk": "LOW",
       "approval": "Tự động",
       "approvalCode": "AUTO",
-      "description": "Liệt kê các tài khoản thư đã cấu hình. Để trống truy vấn để xem tất cả; nếu có truy vấn, hệ thống khớp theo ID tài khoản, email, bí danh, rồi bí danh hoặc email gần đúng. Khớp chính xác vẫn có thể trả về nhiều tài khoản. Nếu truy vấn email chính xác không khớp tài khoản đã cấu hình, kết quả có thể gồm providerSetupGuide với URL thông tin xác thực cố định của nhà cung cấp. Với địa chỉ Gmail, providerSetupGuide.accountConfigPreset chứa đầy đủ các trường IMAP, SMTP và tên người dùng không bí mật; chuyển nguyên trạng sang mail_account(command=save) và chỉ hỏi người dùng mật khẩu ứng dụng còn thiếu. Không trả về thiết lập máy chủ sẵn cho miền khác."
+      "description": "Liệt kê các tài khoản thư đã cấu hình. Để trống truy vấn để xem tất cả; nếu có truy vấn, hệ thống khớp theo ID tài khoản, email, bí danh, rồi bí danh hoặc email gần đúng. Khớp chính xác vẫn có thể trả về nhiều tài khoản. Nếu địa chỉ email chính xác không khớp với tài khoản đã cấu hình, kết quả có thể bao gồm providerSetupGuide. Khi thiết lập tài khoản, hãy đặt discover=true cho địa chỉ chính xác đó. Thao tác này chỉ dùng tên miền để kiểm tra DNS và HTTPS Autodiscover. Các máy chủ tìm được chỉ là gợi ý cần xác nhận, không phải cấu hình đặt sẵn. HTTP 401 yêu cầu xác thực, không phải thử lại mật khẩu. Microsoft 365 yêu cầu OAuth. Không bao giờ yêu cầu mã MFA. Chỉ accountConfigPreset chứa các trường máy chủ đáng tin cậy cho đúng địa chỉ email đó."
     },
     {
       "name": "mail_account_save",
@@ -778,6 +778,30 @@
       "approval": "Cần phê duyệt",
       "approvalCode": "REQUIRE_APPROVAL",
       "description": "Liệt kê một số lượng liên hệ Android có giới hạn, được lọc tùy ý theo tên hiển thị hoặc số điện thoại. Yêu cầu quyền READ_CONTACTS. Chỉ để trống truy vấn khi người dùng yêu cầu xem danh bạ một cách rõ ràng; đặt truy vấn khi người dùng yêu cầu tìm liên hệ."
+    },
+    {
+      "name": "inbox_count",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "Cần phê duyệt",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Đếm số thông báo khớp điều kiện trong SQL. Dùng thao tác này để lấy tổng số thay vì xem từng trang của danh sách."
+    },
+    {
+      "name": "inbox_detail",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "Cần phê duyệt",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Đọc một thông báo bằng ID dạng số do danh sách trả về. Kiểm tra truncated trước khi trích dẫn nội dung."
+    },
+    {
+      "name": "inbox_list",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "Cần phê duyệt",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Liệt kê bản xem trước của thông báo theo thứ tự mới nhất trước (mặc định 8 mục). Để lấy trang tiếp theo, dùng lại cùng bộ lọc với offset=nextOffset. Dừng khi giá trị là null."
     },
     {
       "name": "phone_dial",

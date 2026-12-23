@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "en",
   "fallbackLocale": "en",
-  "toolCount": 147,
+  "toolCount": 150,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "Search tools or capabilities",
@@ -49,7 +49,7 @@
     {
       "name": "Communication and Contacts",
       "displayName": "Communication and Contacts",
-      "toolCount": 6
+      "toolCount": 9
     },
     {
       "name": "Calendar",
@@ -713,7 +713,7 @@
       "risk": "LOW",
       "approval": "Auto",
       "approvalCode": "AUTO",
-      "description": "List configured mail accounts. Leave query empty to list all accounts. When query is provided, matching priority is account id, email, alias, then fuzzy alias or email. Exact matches can still return multiple accounts. If an exact email query has no configured match, the result may include providerSetupGuide with a fixed provider credential URL. For Gmail addresses, providerSetupGuide.accountConfigPreset contains the complete non-secret IMAP, SMTP, and username fields to carry unchanged into mail_account(command=save); ask the user only for the remaining app password. No server preset is returned for other domains."
+      "description": "List configured mail accounts. Leave query empty to list all accounts. When query is provided, matching priority is account id, email, alias, then fuzzy alias or email. Exact matches can still return multiple accounts. If an exact email query has no configured match, the result may include providerSetupGuide. During account setup set discover=true for the exact address. This checks DNS and HTTPS Autodiscover using only the domain. Discovered servers are hints requiring confirmation, not presets. HTTP 401 requires authentication, not a password retry. Microsoft 365 requires OAuth. Never ask for an MFA code. Only accountConfigPreset contains trusted server fields for the exact email."
     },
     {
       "name": "mail_account_save",
@@ -778,6 +778,30 @@
       "approval": "Require approval",
       "approvalCode": "REQUIRE_APPROVAL",
       "description": "List a limited number of Android contacts, optionally filtered by display name or phone number. Requires READ_CONTACTS permission. Leave query empty only when the user explicitly asks to view contacts; set query when the user asks to find a contact."
+    },
+    {
+      "name": "inbox_count",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "Require approval",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Count matching notifications in SQL. Use for totals instead of paging through list."
+    },
+    {
+      "name": "inbox_detail",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "Require approval",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Read one notification by the numeric id returned by list. Check truncated before quoting."
+    },
+    {
+      "name": "inbox_list",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "Require approval",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "List previews newest first (default 8). For another page, repeat the same filters with offset=nextOffset. Stop at null."
     },
     {
       "name": "phone_dial",

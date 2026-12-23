@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "de",
   "fallbackLocale": "en",
-  "toolCount": 147,
+  "toolCount": 150,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "Tools oder Funktionen suchen",
@@ -49,7 +49,7 @@
     {
       "name": "Communication and Contacts",
       "displayName": "Kommunikation und Kontakte",
-      "toolCount": 6
+      "toolCount": 9
     },
     {
       "name": "Calendar",
@@ -713,7 +713,7 @@
       "risk": "LOW",
       "approval": "Automatisch",
       "approvalCode": "AUTO",
-      "description": "Listet konfigurierte E-Mail-Konten auf. Eine leere Abfrage zeigt alle Konten; andernfalls wird nach Konto-ID, E-Mail, Alias und anschließend unscharfem Alias oder E-Mail gesucht. Auch eine exakte Übereinstimmung kann mehrere Konten liefern. Gibt es für eine exakte E-Mail-Abfrage kein konfiguriertes Konto, kann das Ergebnis providerSetupGuide mit einer festen Anbieter-Zugangsdaten-URL enthalten. Bei Gmail-Adressen enthält providerSetupGuide.accountConfigPreset alle nicht geheimen IMAP-, SMTP- und Benutzernamenfelder. Übergeben Sie diese unverändert an mail_account(command=save) und fragen Sie nur nach dem noch fehlenden App-Passwort. Für andere Domains wird keine Servervoreinstellung zurückgegeben."
+      "description": "Listet konfigurierte E-Mail-Konten auf. Eine leere Abfrage zeigt alle Konten; andernfalls wird nach Konto-ID, E-Mail, Alias und anschließend unscharfem Alias oder E-Mail gesucht. Auch eine exakte Übereinstimmung kann mehrere Konten liefern. Wenn für die exakte E-Mail-Adresse kein konfiguriertes Konto gefunden wird, kann das Ergebnis providerSetupGuide enthalten. Setzen Sie bei der Kontoeinrichtung discover=true für die genaue E-Mail-Adresse. Dabei werden DNS und HTTPS Autodiscover ausschließlich anhand der Domain abgefragt. Gefundene Server sind Hinweise, die bestätigt werden müssen, keine Voreinstellungen. HTTP 401 erfordert Authentifizierung und keinen erneuten Passwortversuch. Microsoft 365 erfordert OAuth. Fragen Sie niemals nach einem MFA-Code. Nur accountConfigPreset enthält vertrauenswürdige Serverfelder für die genaue E-Mail-Adresse."
     },
     {
       "name": "mail_account_save",
@@ -778,6 +778,30 @@
       "approval": "Genehmigung erforderlich",
       "approvalCode": "REQUIRE_APPROVAL",
       "description": "Listen Sie eine begrenzte Anzahl von Android-Kontakten auf, optional gefiltert nach Anzeigename oder Telefonnummer. Erfordert die Berechtigung READ_CONTACTS. Lassen Sie die Abfrage nur dann leer, wenn der Benutzer ausdrücklich darum bittet, Kontakte anzuzeigen. Legen Sie eine Abfrage fest, wenn der Benutzer nach einem Kontakt fragt."
+    },
+    {
+      "name": "inbox_count",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "Genehmigung erforderlich",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Zählt in SQL die Benachrichtigungen, die den Filtern entsprechen. Verwenden Sie diese Funktion für die Gesamtzahl, statt die Liste seitenweise abzurufen."
+    },
+    {
+      "name": "inbox_detail",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "Genehmigung erforderlich",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Liest eine Benachrichtigung anhand der von der Liste zurückgegebenen numerischen ID. Prüfen Sie vor dem Zitieren das Feld truncated."
+    },
+    {
+      "name": "inbox_list",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "Genehmigung erforderlich",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Listet Benachrichtigungsvorschauen auf, die neuesten zuerst (standardmäßig 8). Verwenden Sie für die nächste Seite dieselben Filter mit offset=nextOffset. Beenden Sie den Abruf beim Wert null."
     },
     {
       "name": "phone_dial",

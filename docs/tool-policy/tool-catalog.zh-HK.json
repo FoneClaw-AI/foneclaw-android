@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "zh-HK",
   "fallbackLocale": "en",
-  "toolCount": 147,
+  "toolCount": 150,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "搜尋工具或功能",
@@ -49,7 +49,7 @@
     {
       "name": "Communication and Contacts",
       "displayName": "通訊與聯絡人",
-      "toolCount": 6
+      "toolCount": 9
     },
     {
       "name": "Calendar",
@@ -713,7 +713,7 @@
       "risk": "LOW",
       "approval": "自動通過",
       "approvalCode": "AUTO",
-      "description": "列出已設定的郵件帳戶。查詢留空時列出所有帳戶；提供查詢時，依帳戶 ID、電郵地址、別名及模糊別名或電郵地址的次序配對，完全相符仍可能傳回多個帳戶。若完全相符的電郵查詢沒有已設定帳戶，結果可能包含附有固定服務供應商憑證網址的 providerSetupGuide。對於 Gmail 地址，providerSetupGuide.accountConfigPreset 包含完整的非敏感 IMAP、SMTP 及使用者名稱欄位；呼叫 mail_account(command=save) 時必須原樣傳遞，並只向使用者詢問尚欠的應用程式密碼。其他網域不會傳回伺服器預設。"
+      "description": "列出已設定的郵件帳戶。查詢留空時列出所有帳戶；提供查詢時，依帳戶 ID、電郵地址、別名及模糊別名或電郵地址的次序配對，完全相符仍可能傳回多個帳戶。若完全相符的電郵查詢沒有已設定帳戶，結果可能包含 providerSetupGuide。設定帳戶時，請為確切的電郵地址指定 discover=true。此操作只使用網域查詢 DNS 和 HTTPS Autodiscover。找到的伺服器只供參考，必須確認，並非預設。HTTP 401 表示需要驗證身分，而不是重試密碼。Microsoft 365 需要 OAuth。切勿索取 MFA 驗證碼。只有 accountConfigPreset 包含適用於該確切電郵地址的可信伺服器欄位。"
     },
     {
       "name": "mail_account_save",
@@ -778,6 +778,30 @@
       "approval": "需要審批",
       "approvalCode": "REQUIRE_APPROVAL",
       "description": "列出有限數量的 Android 聯絡人，可以選擇按顯示名稱或電話號碼進行篩選。需要 READ_CONTACTS 權限。只有當使用者明確要求查看聯絡人時，將查詢保留為空；當使用者要求尋找聯絡人時設定查詢。"
+    },
+    {
+      "name": "inbox_count",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "需要審批",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "在 SQL 中統計符合條件的通知數目。需要總數時請使用此操作，毋須逐頁讀取清單。"
+    },
+    {
+      "name": "inbox_detail",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "需要審批",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "以清單傳回的數字 ID 讀取一則通知。引用內容前先檢查 truncated。"
+    },
+    {
+      "name": "inbox_list",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "需要審批",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "按時間由新至舊列出通知預覽（預設 8 則）。如要讀取下一頁，請沿用相同篩選條件並傳入 offset=nextOffset。值為 null 時停止。"
     },
     {
       "name": "phone_dial",

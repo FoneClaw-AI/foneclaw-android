@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "th",
   "fallbackLocale": "en",
-  "toolCount": 147,
+  "toolCount": 150,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "ค้นหาเครื่องมือหรือความสามารถ",
@@ -49,7 +49,7 @@
     {
       "name": "Communication and Contacts",
       "displayName": "การสื่อสารและรายชื่อติดต่อ",
-      "toolCount": 6
+      "toolCount": 9
     },
     {
       "name": "Calendar",
@@ -713,7 +713,7 @@
       "risk": "LOW",
       "approval": "อัตโนมัติ",
       "approvalCode": "AUTO",
-      "description": "แสดงบัญชีเมลที่กำหนดค่าไว้ หากเว้นคำค้นหาว่างจะแสดงทั้งหมด เมื่อระบุคำค้นหา ระบบจะจับคู่ตามรหัสบัญชี อีเมล ชื่อแทน แล้วจึงจับคู่ชื่อแทนหรืออีเมลแบบใกล้เคียง แม้ตรงทั้งหมดก็อาจคืนหลายบัญชี หากคำค้นหาอีเมลแบบตรงไม่มีบัญชีที่กำหนดไว้ ผลลัพธ์อาจมี providerSetupGuide พร้อม URL ข้อมูลประจำตัวของผู้ให้บริการแบบคงที่ สำหรับที่อยู่ Gmail นั้น providerSetupGuide.accountConfigPreset มีฟิลด์ IMAP, SMTP และชื่อผู้ใช้ที่ไม่เป็นความลับครบถ้วน ให้ส่งต่อโดยไม่แก้ไขไปยัง mail_account(command=save) และถามผู้ใช้เฉพาะรหัสผ่านแอปที่ยังขาดอยู่ โดเมนอื่นจะไม่มีค่าตั้งต้นของเซิร์ฟเวอร์"
+      "description": "แสดงบัญชีเมลที่กำหนดค่าไว้ หากเว้นคำค้นหาว่างจะแสดงทั้งหมด เมื่อระบุคำค้นหา ระบบจะจับคู่ตามรหัสบัญชี อีเมล ชื่อแทน แล้วจึงจับคู่ชื่อแทนหรืออีเมลแบบใกล้เคียง แม้ตรงทั้งหมดก็อาจคืนหลายบัญชี หากที่อยู่อีเมลที่ระบุไม่ตรงกับบัญชีที่กำหนดค่าไว้ ผลลัพธ์อาจมี providerSetupGuide ขณะตั้งค่าบัญชี ให้กำหนด discover=true สำหรับที่อยู่อีเมลนั้นโดยตรง ระบบจะตรวจสอบ DNS และ HTTPS Autodiscover โดยใช้เฉพาะโดเมน เซิร์ฟเวอร์ที่ค้นพบเป็นเพียงข้อมูลแนะนำที่ต้องยืนยัน ไม่ใช่ค่าที่ตั้งไว้ล่วงหน้า HTTP 401 หมายถึงต้องยืนยันตัวตน ไม่ใช่ลองใช้รหัสผ่านอีกครั้ง Microsoft 365 ต้องใช้ OAuth ห้ามขอรหัส MFA มีเพียง accountConfigPreset ที่มีฟิลด์เซิร์ฟเวอร์ที่เชื่อถือได้สำหรับที่อยู่อีเมลที่ระบุนั้น"
     },
     {
       "name": "mail_account_save",
@@ -778,6 +778,30 @@
       "approval": "ต้องขออนุมัติ",
       "approvalCode": "REQUIRE_APPROVAL",
       "description": "แสดงรายการรายชื่อติดต่อ Android ในจำนวนที่จำกัด สามารถเลือกกรองตามชื่อที่แสดงหรือหมายเลขโทรศัพท์ได้ ต้องได้รับอนุญาต READ_CONTACTS ปล่อยให้แบบสอบถามว่างเฉพาะเมื่อผู้ใช้ขอให้ดูผู้ติดต่ออย่างชัดเจน ตั้งค่าการค้นหาเมื่อผู้ใช้ขอให้ค้นหาผู้ติดต่อ"
+    },
+    {
+      "name": "inbox_count",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "ต้องขออนุมัติ",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "นับจำนวนการแจ้งเตือนที่ตรงตามเงื่อนไขใน SQL ใช้คำสั่งนี้เพื่อหาจำนวนทั้งหมดแทนการไล่ดูรายการทีละหน้า"
+    },
+    {
+      "name": "inbox_detail",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "ต้องขออนุมัติ",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "อ่านการแจ้งเตือนหนึ่งรายการโดยใช้ ID แบบตัวเลขที่ได้จากรายการ ตรวจสอบ truncated ก่อนอ้างข้อความ"
+    },
+    {
+      "name": "inbox_list",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "ต้องขออนุมัติ",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "แสดงตัวอย่างการแจ้งเตือนจากใหม่ไปเก่า (ค่าเริ่มต้น 8 รายการ) หากต้องการหน้าถัดไป ให้ใช้ตัวกรองเดิมและระบุ offset=nextOffset หยุดเมื่อค่าเป็น null"
     },
     {
       "name": "phone_dial",

@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "pt",
   "fallbackLocale": "en",
-  "toolCount": 147,
+  "toolCount": 150,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "Pesquisar ferramentas ou recursos",
@@ -49,7 +49,7 @@
     {
       "name": "Communication and Contacts",
       "displayName": "Comunicação e contatos",
-      "toolCount": 6
+      "toolCount": 9
     },
     {
       "name": "Calendar",
@@ -713,7 +713,7 @@
       "risk": "LOW",
       "approval": "Automática",
       "approvalCode": "AUTO",
-      "description": "Lista as contas de e-mail configuradas. Deixe a consulta vazia para listar todas. Quando fornecida, a correspondência segue ID da conta, e-mail, alias e depois alias ou e-mail aproximado. Uma correspondência exata ainda pode retornar várias contas. Se uma consulta de e-mail exata não tiver conta configurada correspondente, o resultado poderá incluir providerSetupGuide com uma URL fixa de credenciais do provedor. Para endereços Gmail, providerSetupGuide.accountConfigPreset contém todos os campos não secretos de IMAP, SMTP e nome de usuário; passe-os sem alterações para mail_account(command=save) e peça ao usuário apenas a senha de app restante. Nenhuma predefinição de servidor é retornada para outros domínios."
+      "description": "Lista as contas de e-mail configuradas. Deixe a consulta vazia para listar todas. Quando fornecida, a correspondência segue ID da conta, e-mail, alias e depois alias ou e-mail aproximado. Uma correspondência exata ainda pode retornar várias contas. Se o endereço de e-mail exato não corresponder a uma conta configurada, o resultado poderá incluir providerSetupGuide. Durante a configuração da conta, defina discover=true para o endereço exato. Isso consulta DNS e HTTPS Autodiscover usando apenas o domínio. Os servidores descobertos são sugestões que precisam de confirmação, não predefinições. HTTP 401 exige autenticação, não uma nova tentativa com a senha. O Microsoft 365 exige OAuth. Nunca peça um código MFA. Somente accountConfigPreset contém campos de servidor confiáveis para o endereço de e-mail exato."
     },
     {
       "name": "mail_account_save",
@@ -778,6 +778,30 @@
       "approval": "Requer aprovação",
       "approvalCode": "REQUIRE_APPROVAL",
       "description": "Liste um número limitado de contatos Android, opcionalmente filtrados por nome de exibição ou número de telefone. Requer permissão READ_CONTACTS. Deixe a consulta vazia somente quando o usuário solicitar explicitamente para visualizar os contatos; definir consulta quando o usuário solicitar para encontrar um contato."
+    },
+    {
+      "name": "inbox_count",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "Requer aprovação",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Conta no SQL as notificações que correspondem aos filtros. Use esta operação para obter o total em vez de percorrer as páginas da lista."
+    },
+    {
+      "name": "inbox_detail",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "Requer aprovação",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Lê uma notificação pelo ID numérico retornado pela lista. Verifique truncated antes de citar o conteúdo."
+    },
+    {
+      "name": "inbox_list",
+      "category": "Communication and Contacts",
+      "risk": "SENSITIVE_READ",
+      "approval": "Requer aprovação",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Lista as prévias das notificações da mais recente à mais antiga (8 por padrão). Para obter outra página, use os mesmos filtros com offset=nextOffset. Pare quando o valor for null."
     },
     {
       "name": "phone_dial",
