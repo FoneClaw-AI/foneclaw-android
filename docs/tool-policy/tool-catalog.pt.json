@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "pt",
   "fallbackLocale": "en",
-  "toolCount": 150,
+  "toolCount": 151,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "Pesquisar ferramentas ou recursos",
@@ -54,7 +54,7 @@
     {
       "name": "Calendar",
       "displayName": "Calendário",
-      "toolCount": 7
+      "toolCount": 8
     },
     {
       "name": "Memo",
@@ -849,7 +849,7 @@
       "risk": "SENSITIVE_READ",
       "approval": "Requer aprovação",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Listar calendários Android graváveis. Use isto para permitir que o usuário escolha um calendário; não presuma que calendarId=1 seja o calendário local ou de destino."
+      "description": "Lista os calendários do Android que permitem gravação, apenas para escolher em qual calendário gravar. Não use a lista para consultar a agenda nem verificar conflitos de horários. Não presuma que calendarId=1 corresponde ao calendário local ou ao de destino."
     },
     {
       "name": "calendar_list_events",
@@ -857,7 +857,15 @@
       "risk": "SENSITIVE_READ",
       "approval": "Requer aprovação",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Liste eventos de calendário Android em um intervalo de tempo concreto. Use para solicitações como programação de hoje, programação de amanhã, eventos existentes ou eventos desta semana. Prefira startLocalDateTime/endLocalDateTime em yyyy-MM-dd HH:mm[:ss]; a ferramenta irá analisá-los no fuso horário do dispositivo. Não adivinhe calendarId; use calendarId=0 para pesquisar todos os calendários, a menos que o usuário tenha selecionado explicitamente um ID de calendário."
+      "description": "Lista eventos do calendário do sistema Android em um intervalo de tempo definido. Não inclui o calendário do FoneClaw. Use startLocalDateTime/endLocalDateTime no formato yyyy-MM-dd HH:mm[:ss]; a ferramenta interpreta esses horários no fuso do dispositivo. Não tente adivinhar calendarId: use calendarId=0 para buscar em todos os calendários do Android, exceto quando o usuário tiver escolhido explicitamente um ID de calendário."
+    },
+    {
+      "name": "calendar_local_events",
+      "category": "Calendar",
+      "risk": "SENSITIVE_READ",
+      "approval": "Requer aprovação",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Lê os eventos visíveis do calendário do FoneClaw que se sobrepõem ao intervalo solicitado, inclusive os recorrentes. Use para consultar a agenda local, os horários livres e os conflitos. Não é necessário acessar o calendário do Android nem ter um calendário com permissão de gravação."
     },
     {
       "name": "calendar_open_event",

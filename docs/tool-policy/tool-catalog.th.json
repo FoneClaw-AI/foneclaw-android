@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "th",
   "fallbackLocale": "en",
-  "toolCount": 150,
+  "toolCount": 151,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "ค้นหาเครื่องมือหรือความสามารถ",
@@ -54,7 +54,7 @@
     {
       "name": "Calendar",
       "displayName": "ปฏิทิน",
-      "toolCount": 7
+      "toolCount": 8
     },
     {
       "name": "Memo",
@@ -849,7 +849,7 @@
       "risk": "SENSITIVE_READ",
       "approval": "ต้องขออนุมัติ",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "แสดงรายการปฏิทิน Android ที่เขียนได้ ใช้สิ่งนี้เพื่อให้ผู้ใช้เลือกปฏิทิน อย่าถือว่า calendarId=1 เป็นปฏิทินในเครื่องหรือเป้าหมาย"
+      "description": "แสดงรายการปฏิทิน Android ที่เขียนข้อมูลได้เพื่อเลือกปฏิทินปลายทางสำหรับการเขียนเท่านั้น ห้ามใช้เพื่อดูกำหนดการหรือตรวจสอบเวลานัดหมายที่ทับซ้อนกัน อย่าถือว่า calendarId=1 คือปฏิทินในเครื่องหรือปฏิทินปลายทาง"
     },
     {
       "name": "calendar_list_events",
@@ -857,7 +857,15 @@
       "risk": "SENSITIVE_READ",
       "approval": "ต้องขออนุมัติ",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "แสดงรายการกิจกรรมในปฏิทิน Android ในช่วงเวลาที่กำหนด ใช้สำหรับกำหนดการวันนี้ พรุ่งนี้ กิจกรรมที่มีอยู่ หรือกิจกรรมสัปดาห์นี้ โปรดใช้ startLocalDateTime/endLocalDateTime ในรูปแบบ yyyy-MM-dd HH:mm[:ss] เครื่องมือจะวิเคราะห์ตามเขตเวลาของอุปกรณ์ อย่าเดา calendarId ใช้ calendarId=0 เพื่อค้นหาปฏิทินทั้งหมด เว้นแต่ผู้ใช้จะเลือก ID ปฏิทินอย่างชัดเจน"
+      "description": "แสดงกิจกรรมในปฏิทินระบบ Android ภายในช่วงเวลาที่ระบุ ไม่รวมปฏิทิน FoneClaw ระบุ startLocalDateTime/endLocalDateTime ในรูปแบบ yyyy-MM-dd HH:mm[:ss] เครื่องมือจะตีความเวลาตามเขตเวลาของอุปกรณ์ อย่าเดา calendarId ให้ใช้ calendarId=0 เพื่อค้นหาในปฏิทิน Android ทั้งหมด เว้นแต่ผู้ใช้จะเลือก ID ปฏิทินไว้อย่างชัดเจน"
+    },
+    {
+      "name": "calendar_local_events",
+      "category": "Calendar",
+      "risk": "SENSITIVE_READ",
+      "approval": "ต้องขออนุมัติ",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "อ่านกิจกรรมที่มองเห็นได้ในปฏิทิน FoneClaw ซึ่งทับซ้อนกับช่วงเวลาที่ขอ รวมถึงกิจกรรมที่เกิดซ้ำ ใช้ตรวจสอบกำหนดการในเครื่อง เวลาว่าง และเวลานัดหมายที่ทับซ้อนกัน ไม่จำเป็นต้องเข้าถึงปฏิทิน Android หรือมีปฏิทินที่เขียนข้อมูลได้"
     },
     {
       "name": "calendar_open_event",

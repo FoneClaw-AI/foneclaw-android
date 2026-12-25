@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "zh-CN",
   "fallbackLocale": "en",
-  "toolCount": 150,
+  "toolCount": 151,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "搜索工具或能力",
@@ -54,7 +54,7 @@
     {
       "name": "Calendar",
       "displayName": "日历",
-      "toolCount": 7
+      "toolCount": 8
     },
     {
       "name": "Memo",
@@ -849,7 +849,7 @@
       "risk": "SENSITIVE_READ",
       "approval": "需要审批",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "列出可写的Android日历。使用它让用户选择日历；不要假设 calendarId=1 是本地或目标日历。"
+      "description": "仅在选择写入目标时列出可写入的 Android 日历，切勿用于查询日程或检查冲突。不要假定 calendarId=1 对应本地日历或目标日历。"
     },
     {
       "name": "calendar_list_events",
@@ -857,7 +857,15 @@
       "risk": "SENSITIVE_READ",
       "approval": "需要审批",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "列出具体时间范围内的Android日历事件。用于今天的日程安排、明天的日程安排、现有活动或本周的活动等请求。使用 yyyy-MM-dd HH:mm[:ss] 中的 startLocalDateTime/endLocalDateTime；该工具将在设备时区中解析它们。不要猜测calendarId；使用 calendarId=0 搜索所有日历，除非用户明确选择了日历 ID。"
+      "description": "列出指定时间范围内的 Android 系统日历事件，不包含 FoneClaw 日历。startLocalDateTime/endLocalDateTime 使用 yyyy-MM-dd HH:mm[:ss] 格式，工具按设备时区解析。不要猜测 calendarId；除非用户明确选择了日历 ID，否则使用 calendarId=0 搜索所有 Android 日历。"
+    },
+    {
+      "name": "calendar_local_events",
+      "category": "Calendar",
+      "risk": "SENSITIVE_READ",
+      "approval": "需要审批",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "读取与所请求时段重叠的可见 FoneClaw 日历事件，包括重复事件。用于查询本地日程、空闲时间和日程冲突。无需访问 Android 日历，也无需可写入的日历。"
     },
     {
       "name": "calendar_open_event",

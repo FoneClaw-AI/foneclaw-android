@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "vi",
   "fallbackLocale": "en",
-  "toolCount": 150,
+  "toolCount": 151,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "Tìm kiếm công cụ hoặc khả năng",
@@ -54,7 +54,7 @@
     {
       "name": "Calendar",
       "displayName": "Lịch",
-      "toolCount": 7
+      "toolCount": 8
     },
     {
       "name": "Memo",
@@ -849,7 +849,7 @@
       "risk": "SENSITIVE_READ",
       "approval": "Cần phê duyệt",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Liệt kê lịch Android có thể ghi. Sử dụng tính năng này để cho phép người dùng chọn lịch; đừng cho rằng calendarId=1 là lịch địa phương hoặc lịch đích."
+      "description": "Chỉ liệt kê các lịch Android cho phép ghi khi cần chọn lịch đích để ghi dữ liệu. Không dùng danh sách này để xem lịch trình hoặc kiểm tra trùng lịch. Đừng mặc định rằng calendarId=1 là lịch cục bộ hoặc lịch đích."
     },
     {
       "name": "calendar_list_events",
@@ -857,7 +857,15 @@
       "risk": "SENSITIVE_READ",
       "approval": "Cần phê duyệt",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Liệt kê các sự kiện trên lịch của Android trong một khoảng thời gian cụ thể. Sử dụng cho các yêu cầu như lịch trình hôm nay, lịch trình ngày mai, sự kiện hiện có hoặc sự kiện trong tuần này. Ưu tiên startLocalDateTime/endLocalDateTime tính bằng yyyy-MM-dd HH:mm[:ss]; công cụ sẽ phân tích chúng theo múi giờ của thiết bị. Đừng đoán calendarId; sử dụng calendarId=0 để tìm kiếm tất cả các lịch trừ khi người dùng chọn id lịch một cách rõ ràng."
+      "description": "Liệt kê các sự kiện trên lịch hệ thống Android trong một khoảng thời gian cụ thể, không bao gồm lịch FoneClaw. Dùng startLocalDateTime/endLocalDateTime theo định dạng yyyy-MM-dd HH:mm[:ss]; công cụ diễn giải các giá trị này theo múi giờ của thiết bị. Đừng đoán calendarId; dùng calendarId=0 để tìm trong tất cả lịch Android, trừ khi người dùng đã chọn rõ một ID lịch."
+    },
+    {
+      "name": "calendar_local_events",
+      "category": "Calendar",
+      "risk": "SENSITIVE_READ",
+      "approval": "Cần phê duyệt",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Đọc các sự kiện hiển thị trên lịch FoneClaw có thời gian giao với khoảng được yêu cầu, kể cả sự kiện lặp lại. Dùng để xem lịch trình cục bộ, tìm thời gian rảnh và kiểm tra trùng lịch. Không cần truy cập lịch Android hay có lịch cho phép ghi."
     },
     {
       "name": "calendar_open_event",

@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "zh-TW",
   "fallbackLocale": "en",
-  "toolCount": 150,
+  "toolCount": 151,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "搜尋工具或能力",
@@ -54,7 +54,7 @@
     {
       "name": "Calendar",
       "displayName": "行事曆",
-      "toolCount": 7
+      "toolCount": 8
     },
     {
       "name": "Memo",
@@ -849,7 +849,7 @@
       "risk": "SENSITIVE_READ",
       "approval": "需要核准",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "列出可寫入的Android行事曆。使用它讓使用者選擇行事曆；不要假設 calendarId=1 是本機或目標行事曆。"
+      "description": "僅在選擇寫入目標時列出可寫入的 Android 行事曆，切勿用於查詢行程或檢查衝突。不要假設 calendarId=1 對應本機行事曆或目標行事曆。"
     },
     {
       "name": "calendar_list_events",
@@ -857,7 +857,15 @@
       "risk": "SENSITIVE_READ",
       "approval": "需要核准",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "列出具體時間範圍內的Android行事曆事件。用於今天的行程安排、明天的行程安排、現有活動或本週的活動等請求。使用 yyyy-MM-dd HH:mm[:ss] 中的 startLocalDateTime/endLocalDateTime；工具將在裝置時區中解析它們。不要猜測calendarId；使用 calendarId=0 搜尋所有行事曆，除非使用者明確選擇了行事曆 ID。"
+      "description": "列出指定時間範圍內的 Android 系統行事曆事件，不包含 FoneClaw 行事曆。startLocalDateTime/endLocalDateTime 使用 yyyy-MM-dd HH:mm[:ss] 格式，工具會依裝置時區解析。不要猜測 calendarId；除非使用者明確選取了行事曆 ID，否則使用 calendarId=0 搜尋所有 Android 行事曆。"
+    },
+    {
+      "name": "calendar_local_events",
+      "category": "Calendar",
+      "risk": "SENSITIVE_READ",
+      "approval": "需要核准",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "讀取與要求時段重疊的可見 FoneClaw 行事曆事件，包括週期性事件。用於查詢本機行程、空閒時間及行程衝突。無須存取 Android 行事曆，也不需要可寫入的行事曆。"
     },
     {
       "name": "calendar_open_event",

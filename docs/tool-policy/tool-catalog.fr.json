@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "fr",
   "fallbackLocale": "en",
-  "toolCount": 150,
+  "toolCount": 151,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "Rechercher des outils ou des fonctionnalités",
@@ -54,7 +54,7 @@
     {
       "name": "Calendar",
       "displayName": "Calendrier",
-      "toolCount": 7
+      "toolCount": 8
     },
     {
       "name": "Memo",
@@ -849,7 +849,7 @@
       "risk": "SENSITIVE_READ",
       "approval": "Approbation requise",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Répertoriez les calendriers Android inscriptibles. Utilisez-le pour permettre à l'utilisateur de choisir un calendrier ; ne supposez pas que calendarId=1 est le calendrier local ou cible."
+      "description": "Répertorie les calendriers Android modifiables uniquement pour choisir celui dans lequel écrire. N’utilisez pas cette liste pour consulter le planning ou vérifier les conflits d’horaires. Ne supposez pas que calendarId=1 correspond au calendrier local ou au calendrier cible."
     },
     {
       "name": "calendar_list_events",
@@ -857,7 +857,15 @@
       "risk": "SENSITIVE_READ",
       "approval": "Approbation requise",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Répertoriez les événements du calendrier Android dans une plage horaire concrète. À utiliser pour les demandes telles que le programme d'aujourd'hui, le programme de demain, les événements existants ou les événements de cette semaine. Préférez startLocalDateTime/endLocalDateTime en yyyy-MM-dd HH:mm[:ss] ; l'outil les analysera dans le fuseau horaire de l'appareil. Ne devinez pas calendarId ; utilisez calendarId=0 pour rechercher tous les calendriers, sauf si l'utilisateur a explicitement sélectionné un identifiant de calendrier."
+      "description": "Répertorie les événements du calendrier système Android sur une plage horaire précise. Le calendrier FoneClaw est exclu. Renseignez startLocalDateTime/endLocalDateTime au format yyyy-MM-dd HH:mm[:ss] ; l’outil interprète ces heures dans le fuseau horaire de l’appareil. Ne devinez pas calendarId : utilisez calendarId=0 pour rechercher dans tous les calendriers Android, sauf si l’utilisateur a explicitement choisi un identifiant de calendrier."
+    },
+    {
+      "name": "calendar_local_events",
+      "category": "Calendar",
+      "risk": "SENSITIVE_READ",
+      "approval": "Approbation requise",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Lit les événements visibles du calendrier FoneClaw qui chevauchent la plage demandée, y compris les événements récurrents. Sert à consulter le planning local, les créneaux libres et les conflits d’horaires. Aucun accès au calendrier Android ni calendrier modifiable n’est nécessaire."
     },
     {
       "name": "calendar_open_event",

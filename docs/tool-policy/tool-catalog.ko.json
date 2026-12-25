@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "ko",
   "fallbackLocale": "en",
-  "toolCount": 150,
+  "toolCount": 151,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "도구 또는 기능 검색",
@@ -54,7 +54,7 @@
     {
       "name": "Calendar",
       "displayName": "캘린더",
-      "toolCount": 7
+      "toolCount": 8
     },
     {
       "name": "Memo",
@@ -849,7 +849,7 @@
       "risk": "SENSITIVE_READ",
       "approval": "승인 필요",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "쓰기 가능한 Android 달력을 나열합니다. 사용자가 달력을 선택할 수 있도록 하려면 이를 사용합니다. calendarId=1이 로컬 또는 대상 달력이라고 가정하지 마십시오."
+      "description": "쓰기 대상을 선택할 때만 쓰기 가능한 Android 캘린더를 나열합니다. 일정이나 일정 충돌을 확인하는 데 사용하지 마세요. calendarId=1이 로컬 캘린더나 대상 캘린더라고 가정하지 마세요."
     },
     {
       "name": "calendar_list_events",
@@ -857,7 +857,15 @@
       "risk": "SENSITIVE_READ",
       "approval": "승인 필요",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "구체적인 시간 범위의 Android 캘린더 이벤트를 나열합니다. 오늘 일정, 내일 일정, 기존 일정, 이번주 일정 등의 요청에 사용하세요. yyyy-MM-dd HH:mm[:ss]에서 startLocalDateTime/endLocalDateTime를 선호합니다. 도구는 장치 시간대로 구문 분석합니다. 추측하지 마세요. calendarId; 사용자가 캘린더 ID를 명시적으로 선택하지 않는 한 모든 캘린더를 검색하려면 calendarId=0을 사용하세요."
+      "description": "지정한 시간 범위의 Android 시스템 캘린더 일정을 나열합니다. FoneClaw 캘린더는 포함되지 않습니다. startLocalDateTime/endLocalDateTime은 yyyy-MM-dd HH:mm[:ss] 형식으로 지정하세요. 도구는 기기의 시간대를 기준으로 해석합니다. calendarId를 추측하지 마세요. 사용자가 캘린더 ID를 명시적으로 선택하지 않았다면 calendarId=0으로 모든 Android 캘린더를 검색하세요."
+    },
+    {
+      "name": "calendar_local_events",
+      "category": "Calendar",
+      "risk": "SENSITIVE_READ",
+      "approval": "승인 필요",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "요청한 시간 범위와 겹치는 FoneClaw 캘린더의 표시 대상 일정을 읽습니다. 반복 일정도 포함됩니다. 로컬 일정, 빈 시간, 일정 충돌을 확인하는 데 사용하세요. Android 캘린더에 접근하거나 쓰기 가능한 캘린더를 사용할 필요가 없습니다."
     },
     {
       "name": "calendar_open_event",

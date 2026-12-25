@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "es",
   "fallbackLocale": "en",
-  "toolCount": 150,
+  "toolCount": 151,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "Buscar herramientas o funciones",
@@ -54,7 +54,7 @@
     {
       "name": "Calendar",
       "displayName": "Calendario",
-      "toolCount": 7
+      "toolCount": 8
     },
     {
       "name": "Memo",
@@ -849,7 +849,7 @@
       "risk": "SENSITIVE_READ",
       "approval": "Requiere aprobación",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Lista de calendarios grabables Android. Utilice esto para permitir que el usuario elija un calendario; no asuma que calendarId=1 es el calendario local o de destino."
+      "description": "Enumera los calendarios de Android en los que se puede escribir, solo para elegir el calendario de destino. No uses esta lista para consultar la agenda ni para comprobar solapamientos. No supongas que calendarId=1 corresponde al calendario local o al de destino."
     },
     {
       "name": "calendar_list_events",
@@ -857,7 +857,15 @@
       "risk": "SENSITIVE_READ",
       "approval": "Requiere aprobación",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Enumere Android eventos del calendario en un rango de tiempo concreto. Úselo para solicitudes como el programa de hoy, el programa de mañana, eventos existentes o los eventos de esta semana. Prefiere startLocalDateTime/endLocalDateTime en yyyy-MM-dd HH:mm[:ss]; la herramienta los analizará en la zona horaria del dispositivo. No adivines calendarId; use calendarId=0 para buscar todos los calendarios a menos que el usuario haya seleccionado explícitamente una identificación de calendario."
+      "description": "Enumera los eventos del calendario del sistema Android en un intervalo de tiempo concreto. No incluye el calendario de FoneClaw. Usa startLocalDateTime/endLocalDateTime con el formato yyyy-MM-dd HH:mm[:ss]; la herramienta los interpretará en la zona horaria del dispositivo. No adivines calendarId: usa calendarId=0 para buscar en todos los calendarios de Android, salvo que el usuario haya elegido explícitamente un ID de calendario."
+    },
+    {
+      "name": "calendar_local_events",
+      "category": "Calendar",
+      "risk": "SENSITIVE_READ",
+      "approval": "Requiere aprobación",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Lee los eventos visibles del calendario de FoneClaw que se solapan con el intervalo solicitado, incluidos los recurrentes. Úsalo para consultar la agenda local, los huecos libres y los solapamientos. No requiere acceso al calendario de Android ni un calendario en el que se pueda escribir."
     },
     {
       "name": "calendar_open_event",

@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "de",
   "fallbackLocale": "en",
-  "toolCount": 150,
+  "toolCount": 151,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "Tools oder Funktionen suchen",
@@ -54,7 +54,7 @@
     {
       "name": "Calendar",
       "displayName": "Kalender",
-      "toolCount": 7
+      "toolCount": 8
     },
     {
       "name": "Memo",
@@ -849,7 +849,7 @@
       "risk": "SENSITIVE_READ",
       "approval": "Genehmigung erforderlich",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Listen Sie beschreibbare Android-Kalender auf. Verwenden Sie diese Option, um dem Benutzer die Auswahl eines Kalenders zu ermöglichen. Gehen Sie nicht davon aus, dass calendarId=1 der lokale oder Zielkalender ist. Technische Bezeichner: calendarId=1."
+      "description": "Listet beschreibbare Android-Kalender ausschließlich zur Auswahl des Kalenders auf, in den geschrieben werden soll. Verwenden Sie diese Liste niemals für Terminabfragen oder zur Prüfung auf Überschneidungen. Gehen Sie nicht davon aus, dass calendarId=1 zum lokalen Kalender oder zum Zielkalender gehört."
     },
     {
       "name": "calendar_list_events",
@@ -857,7 +857,15 @@
       "risk": "SENSITIVE_READ",
       "approval": "Genehmigung erforderlich",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Listen Sie Android-Kalenderereignisse in einem konkreten Zeitraum auf. Verwenden Sie diese Option für Anfragen wie den heutigen Zeitplan, den morgigen Zeitplan, bestehende Veranstaltungen oder die Veranstaltungen dieser Woche. Bevorzugen Sie startLocalDateTime/endLocalDateTime in yyyy-MM-dd HH:mm[:ss]; Das Tool analysiert sie in der Zeitzone des Geräts. Kalender-ID nicht erraten; Verwenden Sie calendarId=0, um alle Kalender zu durchsuchen, es sei denn, der Benutzer hat explizit eine Kalender-ID ausgewählt. Technische Bezeichner: calendarId, calendarId=0."
+      "description": "Listet Termine des Android-Systemkalenders in einem konkreten Zeitraum auf. Der FoneClaw-Kalender ist davon ausgeschlossen. Geben Sie startLocalDateTime/endLocalDateTime im Format yyyy-MM-dd HH:mm[:ss] an. Das Tool interpretiert die Angaben in der Zeitzone des Geräts. Raten Sie calendarId nicht: Nutzen Sie calendarId=0, um alle Android-Kalender zu durchsuchen, sofern der Nutzer nicht ausdrücklich eine Kalender-ID gewählt hat."
+    },
+    {
+      "name": "calendar_local_events",
+      "category": "Calendar",
+      "risk": "SENSITIVE_READ",
+      "approval": "Genehmigung erforderlich",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Liest sichtbare Termine im FoneClaw-Kalender, die sich mit dem angefragten Zeitraum überschneiden, einschließlich wiederkehrender Termine. Dient zum Prüfen des lokalen Terminplans, freier Zeiten und möglicher Überschneidungen. Weder Zugriff auf den Android-Kalender noch ein beschreibbarer Kalender ist erforderlich."
     },
     {
       "name": "calendar_open_event",

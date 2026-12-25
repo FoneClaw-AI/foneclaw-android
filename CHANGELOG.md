@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.4.8
+
+- Follow news narration with floating captions.
+- Read email and review summaries more easily. The assistant now distinguishes FoneClaw Calendar from the Android system calendar.
+
 ## v0.4.7
 
 - Follow news as it is read aloud and jump to the matching detail.

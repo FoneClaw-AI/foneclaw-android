@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "in",
   "fallbackLocale": "en",
-  "toolCount": 150,
+  "toolCount": 151,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "Cari alat atau kemampuan",
@@ -54,7 +54,7 @@
     {
       "name": "Calendar",
       "displayName": "Kalender",
-      "toolCount": 7
+      "toolCount": 8
     },
     {
       "name": "Memo",
@@ -849,7 +849,7 @@
       "risk": "SENSITIVE_READ",
       "approval": "Perlu persetujuan",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Daftar kalender Android yang dapat ditulis. Gunakan ini untuk memungkinkan pengguna memilih kalender; jangan berasumsi bahwa calendarId=1 adalah kalender lokal atau target."
+      "description": "Tampilkan daftar kalender Android yang dapat ditulisi hanya untuk memilih kalender tujuan penulisan. Jangan gunakan daftar ini untuk melihat jadwal atau memeriksa bentrok jadwal. Jangan anggap calendarId=1 merujuk pada kalender lokal atau kalender tujuan."
     },
     {
       "name": "calendar_list_events",
@@ -857,7 +857,15 @@
       "risk": "SENSITIVE_READ",
       "approval": "Perlu persetujuan",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "Cantumkan acara kalender Android dalam rentang waktu yang konkret. Gunakan untuk permintaan seperti jadwal hari ini, jadwal besok, acara yang ada, atau acara minggu ini. Lebih suka startLocalDateTime/endLocalDateTime di yyyy-MM-dd HH:mm[:ss]; alat ini akan menguraikannya dalam zona waktu perangkat. Jangan menebak calendarId; gunakan calendarId=0 untuk mencari semua kalender kecuali pengguna secara eksplisit memilih id kalender."
+      "description": "Tampilkan acara kalender sistem Android dalam rentang waktu tertentu. Kalender FoneClaw tidak termasuk. Gunakan startLocalDateTime/endLocalDateTime dengan format yyyy-MM-dd HH:mm[:ss]; alat akan menafsirkannya sesuai zona waktu perangkat. Jangan tebak calendarId; gunakan calendarId=0 untuk mencari di semua kalender Android, kecuali jika pengguna secara eksplisit memilih ID kalender."
+    },
+    {
+      "name": "calendar_local_events",
+      "category": "Calendar",
+      "risk": "SENSITIVE_READ",
+      "approval": "Perlu persetujuan",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Baca acara yang terlihat di Kalender FoneClaw dan bertumpang tindih dengan rentang waktu yang diminta, termasuk acara berulang. Gunakan untuk memeriksa jadwal lokal, waktu luang, dan bentrok jadwal. Tidak perlu mengakses kalender Android atau memiliki kalender yang dapat ditulisi."
     },
     {
       "name": "calendar_open_event",

@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "en",
   "fallbackLocale": "en",
-  "toolCount": 150,
+  "toolCount": 151,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "Search tools or capabilities",
@@ -54,7 +54,7 @@
     {
       "name": "Calendar",
       "displayName": "Calendar",
-      "toolCount": 7
+      "toolCount": 8
     },
     {
       "name": "Memo",
@@ -849,7 +849,7 @@
       "risk": "SENSITIVE_READ",
       "approval": "Require approval",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "List writable Android calendars. Use this to let the user choose a calendar; do not assume that calendarId=1 is the local or target calendar."
+      "description": "List writable Android calendars only for write target selection; never for schedule or conflict checks; do not assume that calendarId=1 is the local or target calendar."
     },
     {
       "name": "calendar_list_events",
@@ -857,7 +857,15 @@
       "risk": "SENSITIVE_READ",
       "approval": "Require approval",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "List Android calendar events in a concrete time range. Use for requests like today's schedule, tomorrow's schedule, existing events, or this week's events. Use startLocalDateTime/endLocalDateTime in yyyy-MM-dd HH:mm[:ss]; the tool will parse them in the device timezone. Do not guess calendarId; use calendarId=0 to search all calendars unless the user explicitly selected a calendar id."
+      "description": "List Android system calendar events in a concrete time range. This excludes FoneClaw Calendar. Use startLocalDateTime/endLocalDateTime in yyyy-MM-dd HH:mm[:ss]; the tool will parse them in the device timezone. Do not guess calendarId; use calendarId=0 to search all calendars unless the user explicitly selected a calendar id."
+    },
+    {
+      "name": "calendar_local_events",
+      "category": "Calendar",
+      "risk": "SENSITIVE_READ",
+      "approval": "Require approval",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "Read visible FoneClaw Calendar events overlapping the requested interval, including recurring events. Use for local schedule, free time and conflicts. No Android calendar access or writable calendar is needed."
     },
     {
       "name": "calendar_open_event",

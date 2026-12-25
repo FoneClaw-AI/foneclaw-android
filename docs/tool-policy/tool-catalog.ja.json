@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "ja",
   "fallbackLocale": "en",
-  "toolCount": 150,
+  "toolCount": 151,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "ツールや機能を検索",
@@ -54,7 +54,7 @@
     {
       "name": "Calendar",
       "displayName": "カレンダー",
-      "toolCount": 7
+      "toolCount": 8
     },
     {
       "name": "Memo",
@@ -849,7 +849,7 @@
       "risk": "SENSITIVE_READ",
       "approval": "承認が必要",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "書き込み可能な Android カレンダーをリストします。これを使用して、ユーザーにカレンダーを選択させます。 calendarId=1 がローカルまたはターゲットのカレンダーであると想定しないでください。"
+      "description": "書き込み先を選ぶ場合に限り、書き込み可能な Android カレンダーを一覧表示します。予定や予定の重複の確認には使用しないでください。calendarId=1 がローカルカレンダーや書き込み先だと決めつけないでください。"
     },
     {
       "name": "calendar_list_events",
@@ -857,7 +857,15 @@
       "risk": "SENSITIVE_READ",
       "approval": "承認が必要",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "具体的な時間範囲内の Android カレンダー イベントをリストします。今日のスケジュール、明日のスケジュール、既存のイベント、または今週のイベントなどのリクエストに使用します。 yyyy-MM-dd HH:mm[:ss] では startLocalDateTime/endLocalDateTime を優先します。ツールはデバイスのタイムゾーンでそれらを解析します。 calendarId を推測しないでください。ユーザーがカレンダー ID を明示的に選択しない限り、すべてのカレンダーを検索するには calendarId=0 を使用します。"
+      "description": "指定した時間範囲内の Android システムカレンダーの予定を一覧表示します。FoneClaw カレンダーは対象外です。startLocalDateTime/endLocalDateTime は yyyy-MM-dd HH:mm[:ss] 形式で指定してください。ツールは端末のタイムゾーンで解釈します。calendarId を推測せず、ユーザーがカレンダー ID を明示的に選んだ場合を除き、calendarId=0 ですべての Android カレンダーを検索してください。"
+    },
+    {
+      "name": "calendar_local_events",
+      "category": "Calendar",
+      "risk": "SENSITIVE_READ",
+      "approval": "承認が必要",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "指定された時間範囲と重なる FoneClaw カレンダーの表示対象の予定を、繰り返しの予定も含めて読み取ります。ローカルの予定、空き時間、予定の重複の確認に使用します。Android カレンダーへのアクセスも、書き込み可能なカレンダーも不要です。"
     },
     {
       "name": "calendar_open_event",

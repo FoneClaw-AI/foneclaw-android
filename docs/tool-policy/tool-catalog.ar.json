@@ -3,7 +3,7 @@
   "catalogType": "foneclaw-built-in-tools",
   "locale": "ar",
   "fallbackLocale": "en",
-  "toolCount": 150,
+  "toolCount": 151,
   "categoryCount": 11,
   "uiLabels": {
     "searchPlaceholder": "ابحث عن الأدوات أو الإمكانات",
@@ -54,7 +54,7 @@
     {
       "name": "Calendar",
       "displayName": "التقويم",
-      "toolCount": 7
+      "toolCount": 8
     },
     {
       "name": "Memo",
@@ -849,7 +849,7 @@
       "risk": "SENSITIVE_READ",
       "approval": "تتطلب موافقة",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "قائمة تقويمات أندرويد القابلة للكتابة. استخدم هذا للسماح للمستخدم باختيار التقويم؛ لا تفترض أن calendarId=1 هو التقويم المحلي أو المستهدف."
+      "description": "اعرض تقاويم Android القابلة للكتابة لاختيار التقويم المراد الكتابة فيه فقط، ولا تستخدم هذه القائمة مطلقًا للاطلاع على جدول المواعيد أو التحقق من تعارضها. لا تفترض أن calendarId=1 يشير إلى التقويم المحلي أو التقويم المستهدف."
     },
     {
       "name": "calendar_list_events",
@@ -857,7 +857,15 @@
       "risk": "SENSITIVE_READ",
       "approval": "تتطلب موافقة",
       "approvalCode": "REQUIRE_APPROVAL",
-      "description": "اعرض أحداث تقويم Android ضمن نطاق زمني محدد، مثل جدول اليوم أو الغد أو الأحداث الحالية أو هذا الأسبوع. استخدم startLocalDateTime/endLocalDateTime بالتنسيق yyyy-MM-dd HH:mm[:ss]؛ تحللها الأداة في المنطقة الزمنية للجهاز. لا تخمّن calendarId؛ استخدم calendarId=0 للبحث في جميع التقاويم إلا إذا اختار المستخدم معرّف تقويم صراحة."
+      "description": "اعرض أحداث تقويم نظام Android ضمن نطاق زمني محدد. لا يشمل ذلك تقويم FoneClaw. استخدم startLocalDateTime/endLocalDateTime بالتنسيق yyyy-MM-dd HH:mm[:ss]؛ تفسّر الأداة هذه القيم وفق المنطقة الزمنية للجهاز. لا تخمّن calendarId؛ استخدم calendarId=0 للبحث في جميع تقاويم Android ما لم يختر المستخدم معرّف تقويم صراحةً."
+    },
+    {
+      "name": "calendar_local_events",
+      "category": "Calendar",
+      "risk": "SENSITIVE_READ",
+      "approval": "تتطلب موافقة",
+      "approvalCode": "REQUIRE_APPROVAL",
+      "description": "اقرأ أحداث تقويم FoneClaw الظاهرة التي تتداخل مع الفترة المطلوبة، بما فيها الأحداث المتكررة. استخدمه للاطلاع على جدول المواعيد المحلي والأوقات المتاحة والتحقق من التعارضات. لا يلزم الوصول إلى تقويم Android أو توفر تقويم قابل للكتابة."
     },
     {
       "name": "calendar_open_event",
